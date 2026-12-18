@@ -9,6 +9,28 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  async rewrites() {
+    return {
+      beforeFiles: [],
+      afterFiles: [
+        {
+          source: "/",
+          destination: "/en",
+        },
+        {
+          source:
+            "/:root((?!api(?:/|$)|admin(?:/|$)|_next(?:/|$)|en(?:/|$)|de(?:/|$)|sitemap\\.xml$|robots\\.txt$|favicon\\.ico$)[^/.]+)",
+          destination: "/en/:root",
+        },
+        {
+          source:
+            "/:root((?!api(?:/|$)|admin(?:/|$)|_next(?:/|$)|en(?:/|$)|de(?:/|$))[^/.]+)/:rest+",
+          destination: "/en/:root/:rest+",
+        },
+      ],
+      fallback: [],
+    };
+  },
 };
 
 export default nextConfig;

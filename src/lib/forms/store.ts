@@ -126,26 +126,22 @@ export async function saveUploadedFile(
   };
 }
 
-async function dispatchEmailNotification(params: {
-  submissionId: string;
-  direction: "department_inbox" | "applicant_confirmation";
-  to: string;
-  subject: string;
-  body: string;
-}): Promise<DispatchLogRecord> {
+type MailTransporter = ReturnType<typeof nodemailer.createTransport>;
+
+async function deliverEmailItem(
+  transporter: MailTransporter | null,
+  params: {
+    submissionId: string;
+    direction: "department_inbox" | "applicant_confirmation";
+    to: string;
+    subject: string;
+    body: string;
+  }
+): Promise<DispatchLogRecord> {
   let transport: "smtp" | "local_queue" = "local_queue";
 
-  if (process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS) {
+  if (transporter) {
     try {
-      const transporter = nodemailer.createTransport({
-        host: process.env.SMTP_HOST,
-        port: Number(process.env.SMTP_PORT || "587"),
-        secure: process.env.SMTP_SECURE === "true",
-        auth: {
-          user: process.env.SMTP_USER,
-          pass: process.env.SMTP_PASS,
-        },
-      });
       await transporter.sendMail({
         from:
           process.env.SMTP_FROM ||
@@ -160,7 +156,7 @@ async function dispatchEmailNotification(params: {
     }
   }
 
-  const logEntry: DispatchLogRecord = {
+  return {
     id: `mail-${crypto.randomUUID().slice(0, 8)}`,
     createdAt: new Date().toISOString(),
     submissionId: params.submissionId,
@@ -170,10 +166,41 @@ async function dispatchEmailNotification(params: {
     bodyPreview: params.body,
     transport,
   };
+}
 
-  const existing = await readArrayStore<DispatchLogRecord>("crm", MAIL_LOG_KEY);
-  await writeJsonStore("crm", MAIL_LOG_KEY, [logEntry, ...existing].slice(0, 200));
-  return logEntry;
+async function dispatchEmailBatch(
+  messages: {
+    submissionId: string;
+    direction: "department_inbox" | "applicant_confirmation";
+    to: string;
+    subject: string;
+    body: string;
+  }[]
+): Promise<DispatchLogRecord[]> {
+  const transporter =
+    process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS
+      ? nodemailer.createTransport({
+          host: process.env.SMTP_HOST,
+          port: Number(process.env.SMTP_PORT || "587"),
+          secure: process.env.SMTP_SECURE === "true",
+          auth: {
+            user: process.env.SMTP_USER,
+            pass: process.env.SMTP_PASS,
+          },
+        })
+      : null;
+
+  const [entries, existing] = await Promise.all([
+    Promise.all(messages.map((msg) => deliverEmailItem(transporter, msg))),
+    readArrayStore<DispatchLogRecord>("crm", MAIL_LOG_KEY),
+  ]);
+
+  await writeJsonStore(
+    "crm",
+    MAIL_LOG_KEY,
+    [...entries.slice().reverse(), ...existing].slice(0, 200)
+  );
+  return entries;
 }
 
 export async function recordFormSubmission(input: {
@@ -193,6 +220,38 @@ export async function recordFormSubmission(input: {
     (typeof input.fields.industry === "string" && input.fields.industry) ||
     (typeof input.fields.topic === "string" && input.fields.topic) ||
     def.department;
+
+  const replyText =
+    input.locale === "de"
+      ? def.replyTimeDays === 1
+        ? "Unser Produktsupport antwortet innerhalb eines Arbeitstages."
+        : "Unser Team antwortet innerhalb von zwei Arbeitstagen."
+      : def.replyTimeDays === 1
+        ? "Our product support team will reply within one working day."
+        : "The right team will reply within two working days.";
+
+  const confirmationMessage = {
+    submissionId: id,
+    direction: "applicant_confirmation" as const,
+    to: input.shared.email,
+    subject:
+      input.locale === "de"
+        ? `Bestätigung Ihrer Anfrage bei OmniIntelli (${id})`
+        : `Confirmation of your OmniIntelli enquiry (${id})`,
+    body:
+      input.locale === "de"
+        ? `Guten Tag ${input.shared.firstName},\n\nvielen Dank für Ihre Übermittlung (${def.title.de}, Referenz ${id}). ${replyText}\n\nMit freundlichen Grüßen\nOmniIntelli`
+        : `Hello ${input.shared.firstName},\n\nThank you for contacting OmniIntelli (${def.title.en}, reference ${id}). ${replyText}\n\nBest regards,\nOmniIntelli`,
+  };
+
+  let departmentMessage: {
+    submissionId: string;
+    direction: "department_inbox";
+    to: string;
+    subject: string;
+    body: string;
+  };
+  let persistVaultPromise: Promise<void>;
 
   if (def.isHrIsolated && (def.formNumber === 11 || def.formNumber === 12)) {
     const extendedConsent = Boolean(input.shared.extendedRetentionConsent);
@@ -227,16 +286,17 @@ export async function recordFormSubmission(input: {
       status: "new",
     };
 
-    const existingHr = await readArrayStore<HrVaultSubmissionRecord>("hr", HR_KEY);
-    await writeJsonStore("hr", HR_KEY, [hrRecord, ...existingHr]);
+    persistVaultPromise = readArrayStore<HrVaultSubmissionRecord>("hr", HR_KEY).then(
+      (existingHr) => writeJsonStore("hr", HR_KEY, [hrRecord, ...existingHr])
+    );
 
-    await dispatchEmailNotification({
+    departmentMessage = {
       submissionId: id,
       direction: "department_inbox",
       to: def.inboxEmail,
       subject: `[HR Vault | Form ${def.formNumber}] ${def.title.en} — ${input.shared.firstName} ${input.shared.lastName} (${id})`,
       body: `Isolated HR / Recruitment submission ${id}\nInbox: ${def.inboxEmail}\nApplicant: ${input.shared.firstName} ${input.shared.lastName} <${input.shared.email}>\nRetention: ${hrRecord.retentionPolicyNote}\nAttachments stored in isolated HR vault: ${input.attachments.length}`,
-    });
+    };
   } else {
     const crmRecord: CrmSubmissionRecord = {
       id,
@@ -263,40 +323,23 @@ export async function recordFormSubmission(input: {
       status: "new",
     };
 
-    const existingCrm = await readArrayStore<CrmSubmissionRecord>("crm", CRM_KEY);
-    await writeJsonStore("crm", CRM_KEY, [crmRecord, ...existingCrm]);
+    persistVaultPromise = readArrayStore<CrmSubmissionRecord>("crm", CRM_KEY).then(
+      (existingCrm) => writeJsonStore("crm", CRM_KEY, [crmRecord, ...existingCrm])
+    );
 
-    await dispatchEmailNotification({
+    departmentMessage = {
       submissionId: id,
       direction: "department_inbox",
       to: def.inboxEmail,
       subject: `[CRM | Form ${def.formNumber} | ${def.department}] ${def.title.en} (${id})`,
       body: `Department: ${def.department}\nIndustry / Tag: ${industryTag}\nFrom: ${input.shared.firstName} ${input.shared.lastName} <${input.shared.email}> (${input.shared.organisation || "No organisation"}, ${input.shared.country})\nFields: ${JSON.stringify(input.fields, null, 2)}`,
-    });
+    };
   }
 
-  const replyText =
-    input.locale === "de"
-      ? def.replyTimeDays === 1
-        ? "Unser Produktsupport antwortet innerhalb eines Arbeitstages."
-        : "Unser Team antwortet innerhalb von zwei Arbeitstagen."
-      : def.replyTimeDays === 1
-        ? "Our product support team will reply within one working day."
-        : "The right team will reply within two working days.";
-
-  const confirmation = await dispatchEmailNotification({
-    submissionId: id,
-    direction: "applicant_confirmation",
-    to: input.shared.email,
-    subject:
-      input.locale === "de"
-        ? `Bestätigung Ihrer Anfrage bei OmniIntelli (${id})`
-        : `Confirmation of your OmniIntelli enquiry (${id})`,
-    body:
-      input.locale === "de"
-        ? `Guten Tag ${input.shared.firstName},\n\nvielen Dank für Ihre Übermittlung (${def.title.de}, Referenz ${id}). ${replyText}\n\nMit freundlichen Grüßen\nOmniIntelli`
-        : `Hello ${input.shared.firstName},\n\nThank you for contacting OmniIntelli (${def.title.en}, reference ${id}). ${replyText}\n\nBest regards,\nOmniIntelli`,
-  });
+  const [, dispatchEntries] = await Promise.all([
+    persistVaultPromise,
+    dispatchEmailBatch([departmentMessage, confirmationMessage]),
+  ]);
 
   return {
     id,
@@ -305,7 +348,7 @@ export async function recordFormSubmission(input: {
     inboxEmail: def.inboxEmail,
     replyTimeDays: def.replyTimeDays,
     isHrIsolated: def.isHrIsolated,
-    confirmationId: confirmation.id,
+    confirmationId: dispatchEntries[1].id,
   };
 }
 

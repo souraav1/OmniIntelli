@@ -21,9 +21,52 @@ interface ParsedBlobsContext {
   apiURL?: string;
 }
 
+const CAPTURED_INITIAL_FETCH =
+  typeof globalThis.fetch === "function" ? globalThis.fetch : undefined;
+
+function unwrapNextFetch(candidate: unknown): typeof fetch | undefined {
+  let current = candidate;
+  const seen = new Set<unknown>();
+  while (typeof current === "function" && !seen.has(current)) {
+    seen.add(current);
+    const wrapped = current as typeof fetch & {
+      _nextOriginalFetch?: typeof fetch;
+    };
+    if (typeof wrapped._nextOriginalFetch === "function") {
+      current = wrapped._nextOriginalFetch;
+    } else {
+      return wrapped;
+    }
+  }
+  return undefined;
+}
+
+function getUnpatchedFetch(): typeof fetch {
+  const g = globalThis as unknown as Record<string | symbol, unknown>;
+  const nfOriginal = g[Symbol.for("nf-not-patched-fetch")];
+  const baseFetch =
+    (typeof nfOriginal === "function" ? (nfOriginal as typeof fetch) : undefined) ??
+    CAPTURED_INITIAL_FETCH ??
+    unwrapNextFetch(globalThis.fetch) ??
+    globalThis.fetch;
+
+  return ((input: RequestInfo | URL, init?: RequestInit) =>
+    baseFetch(input, {
+      ...init,
+      cache: "no-store",
+      signal: init?.signal ?? AbortSignal.timeout(8000),
+    })) as typeof fetch;
+}
+
 function getNetlifyContext(): ParsedBlobsContext | null {
-  const g = globalThis as unknown as { netlifyBlobsContext?: unknown };
-  const raw = g.netlifyBlobsContext ?? process.env.NETLIFY_BLOBS_CONTEXT;
+  const g = globalThis as unknown as {
+    netlifyBlobsContext?: unknown;
+    Netlify?: { env?: { get?: (key: string) => string | undefined } };
+  };
+  const raw =
+    g.netlifyBlobsContext ??
+    g.Netlify?.env?.get?.("NETLIFY_BLOBS_CONTEXT") ??
+    process.env.NETLIFY_BLOBS_CONTEXT;
   if (typeof raw === "string" && raw.length > 0) {
     try {
       const decoded = Buffer.from(raw, "base64").toString("utf8");
@@ -56,12 +99,14 @@ function getBlobStore(logical: LogicalStore) {
   // Use strong consistency whenever uncachedEdgeURL or direct API mode is active
   const canUseStrong = !ctx?.edgeURL || Boolean(ctx.uncachedEdgeURL);
   const consistency = canUseStrong ? "strong" : "eventual";
+  const blobFetch = getUnpatchedFetch();
 
   if (process.env.NETLIFY_SITE_ID && process.env.NETLIFY_BLOBS_TOKEN && !process.env.NETLIFY_BLOBS_CONTEXT) {
     return getStore({
       name: storeName,
       consistency,
       region: "eu-central-1",
+      fetch: blobFetch,
       siteID: process.env.NETLIFY_SITE_ID,
       token: process.env.NETLIFY_BLOBS_TOKEN,
     });
@@ -71,6 +116,7 @@ function getBlobStore(logical: LogicalStore) {
     name: storeName,
     consistency,
     region: "eu-central-1",
+    fetch: blobFetch,
   });
 }
 
