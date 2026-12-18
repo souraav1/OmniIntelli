@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+:root {
+  --oi-white: #ffffff;
+  --oi-surface: #f4f7fc;
+  --oi-surface-tint: #ebf2ff;
+  --oi-border: #dce5f2;
+  --oi-border-strong: #b8c8e3;
+
+  --oi-black: #050914;
+  --oi-black-elevated: #0b1224;
+  --oi-black-border: #1b2845;
+
+  --oi-ink: #050914;
+  --oi-ink-muted: #323b4d;
+  --oi-ink-subtle: #4e5b73;
+
+  --oi-blue: #0b5fff;
+  --oi-blue-deep: #0745c4;
+  --oi-blue-bright: #5b9bff;
+  --oi-blue-soft: rgba(11, 95, 255, 0.08);
+}
+
+@theme inline {
+  --color-background: var(--oi-white);
+  --color-foreground: var(--oi-ink);
+  --color-surface: var(--oi-surface);
+  --color-obsidian: var(--oi-black);
+  --color-cobalt: var(--oi-blue);
+  --color-cobalt-deep: var(--oi-blue-deep);
+  --color-cobalt-bright: var(--oi-blue-bright);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--oi-white);
+    color: var(--oi-ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    background-color: var(--oi-white);
+    color: var(--oi-ink);
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid var(--oi-blue);
+    outline-offset: 2px;
+  }
+}
+
+.oi-blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgba(11, 95, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 95, 255, 0.07) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.oi-blueprint-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(91, 155, 255, 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(91, 155, 255, 0.1) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.oi-container {
+  width: 100%;
+  max-width: 80rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .oi-container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
