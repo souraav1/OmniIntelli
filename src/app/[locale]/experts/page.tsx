@@ -160,6 +160,7 @@ export default async function ExpertsPage({
                         caption={t(expert.photoPlaceholderLabel, locale)}
                         imageUrl={expert.imageUrl}
                         alt={expert.displayName}
+                        portrait
                       />
 
                       <div>

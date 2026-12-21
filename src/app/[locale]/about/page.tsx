@@ -100,7 +100,7 @@ export default async function AboutPage({
             : "The bridge between people and intelligent technology."
         }
         description={t(cms.site.positioning, locale)}
-        imageUrl="/images/office-malta.jpg"
+        imageUrl="/images/hero-collaboration.jpg"
       />
 
       {/* Who we are + Mission & Vision */}
@@ -202,31 +202,54 @@ export default async function AboutPage({
           </div>
 
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {cms.coreTeam.map((member) => (
-              <article
-                key={member.id}
-                className="rounded-sm border border-[#e6e6e6] bg-[#f3f3f3] p-5 space-y-4"
-              >
-                <PlaceholderMediaFrame
-                  aspect="aspect-[4/3]"
-                  tag={t(member.photoLabel, locale)}
-                  caption={member.namePlaceholder}
-                  imageUrl={member.imageUrl}
-                  alt={member.namePlaceholder}
-                />
-                <div>
-                  <h3 className="font-display text-base font-bold text-[#192f59]">
-                    {member.namePlaceholder}
-                  </h3>
-                  <p className="text-xs font-semibold text-[#004b8a] mt-0.5">
-                    {t(member.role, locale)}
-                  </p>
-                  <p className="mt-2 text-sm text-[#3e3e3e]">
-                    {t(member.focus, locale)}
-                  </p>
-                </div>
-              </article>
-            ))}
+            {cms.coreTeam.map((member) => {
+              const initials = member.namePlaceholder
+                .replace(/^(Prof\.|Dr\.)\s*/gi, "")
+                .replace(/^(Prof\.|Dr\.)\s*/gi, "")
+                .trim()
+                .split(/\s+/)
+                .slice(0, 2)
+                .map((w) => w[0]?.toUpperCase() || "")
+                .join("");
+
+              return (
+                <article
+                  key={member.id}
+                  className="rounded-sm border border-[#e6e6e6] bg-[#f3f3f3] p-5 space-y-4"
+                >
+                  {member.imageUrl ? (
+                    <PlaceholderMediaFrame
+                      aspect="aspect-[4/3]"
+                      tag={t(member.photoLabel, locale)}
+                      caption=""
+                      imageUrl={member.imageUrl}
+                      alt={member.namePlaceholder}
+                      portrait
+                    />
+                  ) : (
+                    <div
+                      className="rounded-sm border border-[#e6e6e6] bg-[#192f59] aspect-[4/3] flex flex-col items-center justify-center text-white"
+                      aria-label={member.namePlaceholder}
+                    >
+                      <span className="font-display text-4xl font-bold tracking-wide text-[#e4eaf4]">
+                        {initials}
+                      </span>
+                    </div>
+                  )}
+                  <div>
+                    <h3 className="font-display text-base font-bold text-[#192f59]">
+                      {member.namePlaceholder}
+                    </h3>
+                    <p className="text-xs font-semibold text-[#004b8a] mt-0.5">
+                      {t(member.role, locale)}
+                    </p>
+                    <p className="mt-2 text-sm text-[#3e3e3e]">
+                      {t(member.focus, locale)}
+                    </p>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>

@@ -43,7 +43,7 @@ export default async function ContactPage({
           locale === "de" ? "Sprechen Sie mit uns." : "Get in touch with us."
         }
         description={t(cms.site.replyTimeEnquiry, locale)}
-        imageUrl="/images/office-malta.jpg"
+        imageUrl="/images/hero-collaboration.jpg"
       />
 
       <section className="bg-white py-16">
@@ -88,30 +88,20 @@ export default async function ContactPage({
               </ul>
             </div>
 
-            {/* Office Visual & GDPR-Safe Location Card */}
-            <div className="rounded border border-[#2b3d63] bg-[#192f59] overflow-hidden text-white">
-              <div className="aspect-[16/9] w-full overflow-hidden">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/images/office-malta.jpg"
-                  alt="Contemporary office building in St. Julians, Malta"
-                  className="h-full w-full object-cover"
-                />
+            {/* GDPR-Safe Location Card (no stock exterior photo) */}
+            <div className="rounded border border-[#2b3d63] bg-[#192f59] p-5 text-white space-y-2.5">
+              <div className="flex items-center justify-between text-xs font-mono text-[#94a8d1]">
+                <span>ST. JULIANS, MALTA</span>
+                <span className="inline-flex items-center gap-1">
+                  <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                  GDPR Safe
+                </span>
               </div>
-              <div className="p-5 space-y-2.5">
-                <div className="flex items-center justify-between text-xs font-mono text-[#94a8d1]">
-                  <span>ST. JULIANS, MALTA</span>
-                  <span className="inline-flex items-center gap-1">
-                    <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                    GDPR Safe
-                  </span>
-                </div>
-                <p className="text-xs text-[#e4eaf4]">
-                  {locale === "de"
-                    ? "Datenschutzhinweis: Bis zu Ihrer Einwilligung werden keine externen Kartendienste geladen."
-                    : "Privacy-first notice: external map embeds are omitted until GDPR consent is granted."}
-                </p>
-              </div>
+              <p className="text-xs text-[#e4eaf4]">
+                {locale === "de"
+                  ? "Datenschutzhinweis: Bis zu Ihrer Einwilligung werden keine externen Kartendienste geladen."
+                  : "Privacy-first notice: external map embeds are omitted until GDPR consent is granted."}
+              </p>
             </div>
           </div>
 

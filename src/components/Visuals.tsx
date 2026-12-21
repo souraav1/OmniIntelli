@@ -206,22 +206,32 @@ export function PlaceholderMediaFrame({
   tag = "Placeholder Visual",
   imageUrl,
   alt,
+  portrait = false,
 }: {
   caption: string;
   aspect?: string;
   tag?: string;
   imageUrl?: string;
   alt?: string;
+  portrait?: boolean;
 }) {
   if (imageUrl) {
     return (
       <figure className="rounded-sm border border-[#e6e6e6] bg-white overflow-hidden flex flex-col">
-        <div className={`relative w-full overflow-hidden bg-[#192f59] ${aspect}`}>
+        <div
+          className={`relative w-full overflow-hidden ${
+            portrait ? "bg-white" : "bg-[#192f59]"
+          } ${aspect}`}
+        >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={imageUrl}
             alt={alt || caption}
-            className="h-full w-full object-cover"
+            className={
+              portrait
+                ? "h-full w-full object-contain object-bottom"
+                : "h-full w-full object-cover"
+            }
           />
         </div>
         {caption && (

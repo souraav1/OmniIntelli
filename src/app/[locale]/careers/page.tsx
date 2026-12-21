@@ -92,7 +92,7 @@ export default async function CareersPage({
             ? "Drei klare Einstiegspunkte: Fachkräfte für Unternehmen, Aufnahme in das OmniIntelli-Expertennetzwerk und offene Positionen in unserem Kernteam."
             : "Three clear pathways: talent solutions for organisations hiring specialists, applying to the OmniIntelli Expert Network, and open roles at OmniIntelli."
         }
-        imageUrl="/images/office-malta.jpg"
+        imageUrl="/images/hero-collaboration.jpg"
       />
 
       {/* Three Entry Point Summary Cards */}

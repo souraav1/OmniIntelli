@@ -56,17 +56,24 @@ export const INDUSTRY_OPTIONS: FieldOption[] = [
 
 export const PRODUCT_OPTIONS: FieldOption[] = [
   {
-    value: "admissions-crm-system",
+    value: "academic-credential-issuance-verification",
     label: {
-      en: "Admissions & CRM System",
-      de: "Bewerbungs- & CRM-System",
+      en: "Academic Credential Issuance & Verification Platform",
+      de: "Plattform für akademische Urkunden & Verifizierung",
     },
   },
   {
-    value: "automated-degree-generation",
+    value: "higher-ed-admissions-partner-portal",
     label: {
-      en: "Automated Degree Generation System",
-      de: "Automatisierte Zeugnis- & Urkundenerstellung",
+      en: "Higher-Education Admissions & Partner Management Portal",
+      de: "Hochschul-Zulassungs- & Partnermanagement-Portal",
+    },
+  },
+  {
+    value: "ai-admissions-interview-service",
+    label: {
+      en: "AI Admissions Interview Service",
+      de: "KI-gestützter Zulassungsinterview-Service",
     },
   },
 ];

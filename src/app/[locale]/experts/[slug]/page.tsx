@@ -112,6 +112,7 @@ export default async function ExpertDetailPage({
               caption={t(expert.photoPlaceholderLabel, locale)}
               imageUrl={expert.imageUrl}
               alt={expert.displayName}
+              portrait
             />
 
             <div className="rounded-sm border border-[#e6e6e6] bg-[#f3f3f3] p-5 space-y-4">
