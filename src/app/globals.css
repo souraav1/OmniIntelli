@@ -2,35 +2,37 @@
 
 :root {
   --oi-white: #ffffff;
-  --oi-surface: #f4f7fc;
-  --oi-surface-tint: #ebf2ff;
-  --oi-border: #dce5f2;
-  --oi-border-strong: #b8c8e3;
+  --oi-surface: #f3f3f3;
+  --oi-surface-alt: #f2f2f2;
+  --oi-surface-tint: #eef3f8;
+  --oi-border: #e6e6e6;
+  --oi-border-strong: #cfd6e0;
 
-  --oi-black: #050914;
-  --oi-black-elevated: #0b1224;
-  --oi-black-border: #1b2845;
+  --oi-navy: #192f59;
+  --oi-navy-elevated: #1a2742;
+  --oi-navy-border: #2b3d63;
+  --oi-footer: #191919;
 
-  --oi-ink: #050914;
-  --oi-ink-muted: #323b4d;
-  --oi-ink-subtle: #4e5b73;
+  --oi-ink: #161616;
+  --oi-ink-muted: #3e3e3e;
+  --oi-ink-subtle: #5e5e5e;
 
-  --oi-blue: #0b5fff;
-  --oi-blue-deep: #0745c4;
-  --oi-blue-bright: #5b9bff;
-  --oi-blue-soft: rgba(11, 95, 255, 0.08);
+  --oi-blue: #005eab;
+  --oi-blue-deep: #004b8a;
+  --oi-blue-bright: #94a8d1;
+  --oi-blue-soft: rgba(0, 94, 171, 0.08);
 }
 
 @theme inline {
   --color-background: var(--oi-white);
   --color-foreground: var(--oi-ink);
   --color-surface: var(--oi-surface);
-  --color-obsidian: var(--oi-black);
+  --color-obsidian: var(--oi-navy);
   --color-cobalt: var(--oi-blue);
   --color-cobalt-deep: var(--oi-blue-deep);
   --color-cobalt-bright: var(--oi-blue-bright);
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-roboto), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-poppins), ui-sans-serif, system-ui, -apple-system, sans-serif;
 }
 
 @layer base {
@@ -66,7 +68,7 @@
   h4,
   .font-display {
     font-family: var(--font-display);
-    letter-spacing: -0.025em;
+    letter-spacing: -0.01em;
   }
 
   a:focus-visible,
@@ -81,17 +83,11 @@
 }
 
 .oi-blueprint-grid {
-  background-image:
-    linear-gradient(to right, rgba(11, 95, 255, 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(11, 95, 255, 0.07) 1px, transparent 1px);
-  background-size: 40px 40px;
+  background-color: var(--oi-surface);
 }
 
 .oi-blueprint-grid-dark {
-  background-image:
-    linear-gradient(to right, rgba(91, 155, 255, 0.1) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(91, 155, 255, 0.1) 1px, transparent 1px);
-  background-size: 40px 40px;
+  background-color: var(--oi-navy);
 }
 
 .oi-container {

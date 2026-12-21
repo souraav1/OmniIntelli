@@ -92,21 +92,22 @@ export default async function CareersPage({
             ? "Drei klare Einstiegspunkte: Fachkräfte für Unternehmen, Aufnahme in das OmniIntelli-Expertennetzwerk und offene Positionen in unserem Kernteam."
             : "Three clear pathways: talent solutions for organisations hiring specialists, applying to the OmniIntelli Expert Network, and open roles at OmniIntelli."
         }
+        imageUrl="/images/office-malta.jpg"
       />
 
       {/* Three Entry Point Summary Cards */}
-      <section className="bg-white py-14 border-b border-[#DCE5F2]">
+      <section className="bg-white py-14 border-b border-[#e6e6e6]">
         <div className="oi-container grid grid-cols-1 gap-6 lg:grid-cols-3">
-          <div className="rounded-2xl border border-[#DCE5F2] bg-[#F4F7FC] p-6 flex flex-col justify-between">
+          <div className="rounded border border-[#e6e6e6] bg-[#f3f3f3] p-6 flex flex-col justify-between">
             <div>
-              <Building className="h-6 w-6 text-[#0B5FFF] mb-4" aria-hidden="true" />
-              <p className="text-xs font-bold uppercase tracking-wider text-[#0745C4]">
+              <Building className="h-6 w-6 text-[#005eab] mb-4" aria-hidden="true" />
+              <p className="text-xs font-bold uppercase tracking-wider text-[#004b8a]">
                 1 · {locale === "de" ? "Für Unternehmen" : "For companies"}
               </p>
-              <h2 className="mt-1 font-display text-xl font-bold text-[#050914]">
+              <h2 className="mt-1 font-display text-xl font-bold text-[#192f59]">
                 {locale === "de" ? "Talent-Lösungen" : "Talent solutions"}
               </h2>
-              <p className="mt-2 text-sm text-[#323B4D] leading-relaxed">
+              <p className="mt-2 text-sm text-[#3e3e3e] leading-relaxed">
                 {locale === "de"
                   ? "Wir finden und platzieren Fachkräfte für KI, Cybersicherheit, EdTech, Automatisierung, Daten und Softwareentwicklung — als Festanstellung, Vertrag, Freelance oder Projektteam."
                   : "We find and place specialists in AI, cyber security, EdTech, automation, data and software engineering: permanent placement, contract and freelance experts, and dedicated project teams."}
@@ -115,7 +116,7 @@ export default async function CareersPage({
             <div className="mt-6">
               <a
                 href="#talent-request"
-                className="inline-flex items-center gap-2 rounded-lg bg-[#050914] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0B5FFF] transition-colors"
+                className="inline-flex items-center gap-2 rounded-sm bg-[#192f59] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#005eab] transition-colors"
               >
                 {locale === "de" ? "Fachkräfte anfragen" : "Request talent"}
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -123,18 +124,18 @@ export default async function CareersPage({
             </div>
           </div>
 
-          <div className="rounded-2xl border-2 border-[#0B5FFF] bg-white p-6 flex flex-col justify-between">
+          <div className="rounded border-2 border-[#005eab] bg-white p-6 flex flex-col justify-between">
             <div>
-              <Users className="h-6 w-6 text-[#0B5FFF] mb-4" aria-hidden="true" />
-              <p className="text-xs font-bold uppercase tracking-wider text-[#0745C4]">
+              <Users className="h-6 w-6 text-[#005eab] mb-4" aria-hidden="true" />
+              <p className="text-xs font-bold uppercase tracking-wider text-[#004b8a]">
                 2 · {locale === "de" ? "Für Experten" : "For experts"}
               </p>
-              <h2 className="mt-1 font-display text-xl font-bold text-[#050914]">
+              <h2 className="mt-1 font-display text-xl font-bold text-[#192f59]">
                 {locale === "de"
                   ? "Expertennetzwerk beitreten"
                   : "Join our experts network"}
               </h2>
-              <p className="mt-2 text-sm text-[#323B4D] leading-relaxed">
+              <p className="mt-2 text-sm text-[#3e3e3e] leading-relaxed">
                 {locale === "de"
                   ? "Arbeiten Sie als Freelancer, Berater, Forscher oder Trainer an Forschungsprojekten, Kundenmandaten und Weiterbildungsprogrammen mit."
                   : "Work on research projects, client engagements and training programmes as a freelancer, consultant or trainer — backed by the Expert Network Membership Agreement."}
@@ -143,7 +144,7 @@ export default async function CareersPage({
             <div className="mt-6">
               <a
                 href="#apply-network"
-                className="inline-flex items-center gap-2 rounded-lg bg-[#0B5FFF] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0745C4] transition-colors"
+                className="inline-flex items-center gap-2 rounded-sm bg-[#005eab] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#004b8a] transition-colors"
               >
                 {locale === "de"
                   ? "Für das Netzwerk bewerben"
@@ -153,18 +154,18 @@ export default async function CareersPage({
             </div>
           </div>
 
-          <div className="rounded-2xl border border-[#DCE5F2] bg-[#F4F7FC] p-6 flex flex-col justify-between">
+          <div className="rounded border border-[#e6e6e6] bg-[#f3f3f3] p-6 flex flex-col justify-between">
             <div>
-              <GraduationCap className="h-6 w-6 text-[#0B5FFF] mb-4" aria-hidden="true" />
-              <p className="text-xs font-bold uppercase tracking-wider text-[#0745C4]">
+              <GraduationCap className="h-6 w-6 text-[#005eab] mb-4" aria-hidden="true" />
+              <p className="text-xs font-bold uppercase tracking-wider text-[#004b8a]">
                 3 · {locale === "de" ? "Kernteam" : "Core Team"}
               </p>
-              <h2 className="mt-1 font-display text-xl font-bold text-[#050914]">
+              <h2 className="mt-1 font-display text-xl font-bold text-[#192f59]">
                 {locale === "de"
                   ? "Karriere bei OmniIntelli"
                   : "Careers at OmniIntelli"}
               </h2>
-              <p className="mt-2 text-sm text-[#323B4D] leading-relaxed">
+              <p className="mt-2 text-sm text-[#3e3e3e] leading-relaxed">
                 {locale === "de"
                   ? "Offene Festanstellungen und Projektpositionen in Forschung, Entwicklung und Sicherheit — inklusive Initiativbewerbung."
                   : "Open roles across research, engineering and security — plus an open application pathway."}
@@ -173,7 +174,7 @@ export default async function CareersPage({
             <div className="mt-6">
               <a
                 href="#open-roles"
-                className="inline-flex items-center gap-2 rounded-lg bg-[#050914] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0B5FFF] transition-colors"
+                className="inline-flex items-center gap-2 rounded-sm bg-[#192f59] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#005eab] transition-colors"
               >
                 {locale === "de" ? "Offene Stellen ansehen" : "View open roles"}
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -184,7 +185,7 @@ export default async function CareersPage({
       </section>
 
       {/* Why work with us */}
-      <section className="bg-[#050914] text-white py-14 border-b border-[#1B2845]">
+      <section className="bg-[#192f59] text-white py-14 border-b border-[#2b3d63]">
         <div className="oi-container">
           <h2 className="font-display text-2xl font-bold mb-6">
             {locale === "de"
@@ -195,16 +196,16 @@ export default async function CareersPage({
             {whyWorkWithUs.map((item) => (
               <div
                 key={item.title}
-                className="rounded-xl border border-[#1B2845] bg-[#0B1224] p-5 space-y-2"
+                className="rounded-sm border border-[#2b3d63] bg-[#1a2742] p-5 space-y-2"
               >
                 <CheckCircle2
-                  className="h-5 w-5 text-[#5B9BFF]"
+                  className="h-5 w-5 text-[#94a8d1]"
                   aria-hidden="true"
                 />
                 <h3 className="font-display text-base font-bold text-white">
                   {item.title}
                 </h3>
-                <p className="text-sm text-[#D8E3F8]">{item.desc}</p>
+                <p className="text-sm text-[#e4eaf4]">{item.desc}</p>
               </div>
             ))}
           </div>
@@ -214,20 +215,20 @@ export default async function CareersPage({
       {/* Form 10: Talent Request (Employers) */}
       <section
         id="talent-request"
-        className="bg-white py-16 border-b border-[#DCE5F2]"
+        className="bg-white py-16 border-b border-[#e6e6e6]"
       >
         <div className="oi-container max-w-4xl space-y-4">
           <div>
-            <span className="text-xs font-semibold uppercase tracking-widest text-[#0B5FFF]">
+            <span className="text-xs font-semibold uppercase tracking-widest text-[#005eab]">
               1 · For Companies · talent@omniintelli.ai
             </span>
-            <h2 className="mt-1 font-display text-2xl sm:text-3xl font-bold text-[#050914]">
+            <h2 className="mt-1 font-display text-2xl sm:text-3xl font-bold text-[#192f59]">
               {locale === "de"
                 ? "Talent-Lösungen für Arbeitgeber"
                 : "Talent solutions — Request specialists"}
             </h2>
           </div>
-          <div className="rounded-2xl border border-[#DCE5F2] bg-[#F4F7FC] p-6 sm:p-8">
+          <div className="rounded border border-[#e6e6e6] bg-[#f3f3f3] p-6 sm:p-8">
             <SmartForm formNumber={10} locale={locale} />
           </div>
         </div>
@@ -236,32 +237,32 @@ export default async function CareersPage({
       {/* Form 11: Expert Network Application */}
       <section
         id="apply-network"
-        className="bg-[#F4F7FC] py-16 border-b border-[#DCE5F2]"
+        className="bg-[#f3f3f3] py-16 border-b border-[#e6e6e6]"
       >
         <div className="oi-container max-w-4xl space-y-4">
           <div>
-            <span className="text-xs font-semibold uppercase tracking-widest text-[#0B5FFF]">
+            <span className="text-xs font-semibold uppercase tracking-widest text-[#005eab]">
               2 · For Experts · experts@omniintelli.ai
             </span>
-            <h2 className="mt-1 font-display text-2xl sm:text-3xl font-bold text-[#050914]">
+            <h2 className="mt-1 font-display text-2xl sm:text-3xl font-bold text-[#192f59]">
               {locale === "de"
                 ? "Bewerbung für das Expertennetzwerk"
                 : "Apply to join the OmniIntelli Expert Network"}
             </h2>
-            <p className="mt-2 text-sm text-[#323B4D]">
+            <p className="mt-2 text-sm text-[#3e3e3e]">
               {locale === "de"
                 ? "Nach erfolgreicher Prüfung folgt der Abschluss der Mitgliedsvereinbarung (Expert Network Membership Agreement) sowie die schriftliche Profilfreigabe vor Veröffentlichung."
                 : "Selected applicants proceed to sign the Expert Network Membership Agreement, receive an official OmniIntelli email, complete Annex A and approve their final profile text before publication."}
             </p>
           </div>
-          <div className="rounded-2xl border border-[#DCE5F2] bg-white p-6 sm:p-8 shadow-sm">
+          <div className="rounded border border-[#e6e6e6] bg-white p-6 sm:p-8 shadow-sm">
             <SmartForm formNumber={11} locale={locale} />
           </div>
         </div>
       </section>
 
       {/* Form 12: Open Roles + Open Application */}
-      <section className="bg-[#F4F7FC] py-16">
+      <section className="bg-[#f3f3f3] py-16">
         <div className="oi-container max-w-5xl">
           <CareersJobsAndForm locale={locale} jobs={cms.jobs} />
         </div>

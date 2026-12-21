@@ -55,29 +55,29 @@ export default async function ReportsPage({
         }
       />
 
-      <section className="bg-white py-16 border-b border-[#DCE5F2]">
+      <section className="bg-white py-16 border-b border-[#e6e6e6]">
         <div className="oi-container grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-6 space-y-6">
             {reports.map((report) => (
               <article
                 key={report.slug}
-                className="rounded-2xl border border-[#DCE5F2] bg-[#F4F7FC] p-6 sm:p-8 space-y-4"
+                className="rounded border border-[#e6e6e6] bg-[#f3f3f3] p-6 sm:p-8 space-y-4"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="rounded bg-[#0B5FFF] px-2.5 py-1 text-[11px] font-semibold uppercase text-white">
+                  <span className="rounded bg-[#005eab] px-2.5 py-1 text-[11px] font-semibold uppercase text-white">
                     {locale === "de" ? "Bericht" : "Industry Report"}
                   </span>
-                  <span className="text-xs text-[#4E5B73]">
+                  <span className="text-xs text-[#5e5e5e]">
                     {report.publishedPlaceholder}
                   </span>
                 </div>
-                <h2 className="font-display text-2xl font-bold text-[#050914]">
+                <h2 className="font-display text-2xl font-bold text-[#192f59]">
                   {t(report.title, locale)}
                 </h2>
-                <p className="text-sm sm:text-base text-[#323B4D] leading-relaxed">
+                <p className="text-sm sm:text-base text-[#3e3e3e] leading-relaxed">
                   {t(report.summary, locale)}
                 </p>
-                <ul className="space-y-2 text-sm text-[#2C3649] list-disc pl-5">
+                <ul className="space-y-2 text-sm text-[#3e3e3e] list-disc pl-5">
                   {tList(report.body, locale).map((line, i) => (
                     <li key={i}>{line}</li>
                   ))}
@@ -93,7 +93,7 @@ export default async function ReportsPage({
             ))}
           </div>
 
-          <div className="lg:col-span-6 rounded-2xl border border-[#DCE5F2] bg-white p-6 sm:p-8 shadow-sm">
+          <div className="lg:col-span-6 rounded border border-[#e6e6e6] bg-white p-6 sm:p-8 shadow-sm">
             <SmartForm
               formNumber={3}
               locale={locale}

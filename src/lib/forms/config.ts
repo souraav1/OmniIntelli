@@ -56,38 +56,17 @@ export const INDUSTRY_OPTIONS: FieldOption[] = [
 
 export const PRODUCT_OPTIONS: FieldOption[] = [
   {
-    value: "knowledge-assistant",
+    value: "admissions-crm-system",
     label: {
-      en: "AI assistants & agents — [Product Name]",
-      de: "KI-Assistenten & Agenten — [Produktname]",
+      en: "Admissions & CRM System",
+      de: "Bewerbungs- & CRM-System",
     },
   },
   {
-    value: "adaptive-training-platform",
+    value: "automated-degree-generation",
     label: {
-      en: "Learning platforms (EdTech) — [Product Name]",
-      de: "Lernplattformen (EdTech) — [Produktname]",
-    },
-  },
-  {
-    value: "ai-risk-compliance-dashboard",
-    label: {
-      en: "Security & compliance — [Product Name]",
-      de: "Sicherheit & Compliance — [Produktname]",
-    },
-  },
-  {
-    value: "process-automation-suite",
-    label: {
-      en: "Automation tools — [Product Name]",
-      de: "Automatisierungstools — [Produktname]",
-    },
-  },
-  {
-    value: "insight-reporting-platform",
-    label: {
-      en: "Data & analytics — [Product Name]",
-      de: "Daten & Analytik — [Produktname]",
+      en: "Automated Degree Generation System",
+      de: "Automatisierte Zeugnis- & Urkundenerstellung",
     },
   },
 ];

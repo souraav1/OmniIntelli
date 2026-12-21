@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowUpRight, Mail, MapPin, Phone, SlidersHorizontal } from "lucide-react";
+import { ArrowUpRight, Mail, MapPin, SlidersHorizontal } from "lucide-react";
 import { BrandMark } from "@/components/Visuals";
 import { useSiteContext } from "@/components/SiteContext";
 import type { Locale, SiteConfig } from "@/lib/cms/types";
@@ -19,24 +19,24 @@ export function SiteFooter({
   const { openCookieModal, openExpertModal } = useSiteContext();
 
   return (
-    <footer className="bg-[#050914] text-white border-t border-[#1B2845] mt-auto">
+    <footer className="bg-[#191919] text-white border-t border-[#2e2e2e] mt-auto">
       <div className="oi-container py-14 sm:py-16">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand & ESDST Venture Link */}
           <div className="space-y-4">
             <BrandMark dark />
-            <p className="text-sm text-[#D8E3F8] leading-relaxed">
+            <p className="text-sm text-[#e0e0e0] leading-relaxed">
               {t(site.positioning, locale)}
             </p>
-            <div className="inline-flex flex-col gap-1.5 rounded-lg border border-[#1B2845] bg-[#0B1224] p-3 text-xs">
-              <span className="font-semibold text-[#5B9BFF]">
+            <div className="inline-flex flex-col gap-1.5 rounded-sm border border-[#2e2e2e] bg-[#202020] p-3 text-xs">
+              <span className="font-semibold text-[#94a8d1]">
                 {dict.footer.ventureBadge}
               </span>
               <a
                 href={site.esdstSchoolUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-white hover:text-[#5B9BFF] transition-colors font-medium"
+                className="inline-flex items-center gap-1 text-white hover:text-[#94a8d1] transition-colors font-medium"
               >
                 {dict.footer.visitEsdst} (esdst.eu)
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -46,10 +46,10 @@ export function SiteFooter({
 
           {/* Main Navigation */}
           <div>
-            <h2 className="font-display text-sm font-bold uppercase tracking-wider text-[#5B9BFF] mb-4">
+            <h2 className="font-display text-sm font-bold uppercase tracking-wider text-white border-b-2 border-[#005eab] pb-2 mb-4 inline-block">
               {dict.footer.navigationHeading}
             </h2>
-            <ul className="space-y-2 text-sm text-[#D8E3F8]">
+            <ul className="space-y-2 text-sm text-[#d4d4d4]">
               {dict.navItems.slice(0, 7).map((item) => (
                 <li key={item.href}>
                   <Link
@@ -65,10 +65,10 @@ export function SiteFooter({
 
           {/* Secondary & Capabilities */}
           <div>
-            <h2 className="font-display text-sm font-bold uppercase tracking-wider text-[#5B9BFF] mb-4">
+            <h2 className="font-display text-sm font-bold uppercase tracking-wider text-white border-b-2 border-[#005eab] pb-2 mb-4 inline-block">
               {dict.footer.capabilitiesHeading}
             </h2>
-            <ul className="space-y-2 text-sm text-[#D8E3F8]">
+            <ul className="space-y-2 text-sm text-[#d4d4d4]">
               <li>
                 <Link
                   href={localePath(locale, "/expertise")}
@@ -114,7 +114,7 @@ export function SiteFooter({
                   href={site.esdstSchoolUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-[#5B9BFF] hover:text-white transition-colors"
+                  className="inline-flex items-center gap-1 text-[#94a8d1] hover:text-white transition-colors"
                 >
                   {locale === "de" ? "Weiterbildung (ESDST)" : "Training (ESDST School)"}
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -125,16 +125,16 @@ export function SiteFooter({
 
           {/* Contact & Social Placeholders */}
           <div className="space-y-4">
-            <h2 className="font-display text-sm font-bold uppercase tracking-wider text-[#5B9BFF]">
+            <h2 className="font-display text-sm font-bold uppercase tracking-wider text-white border-b-2 border-[#005eab] pb-2 inline-block">
               {dict.footer.contactHeading}
             </h2>
-            <ul className="space-y-2.5 text-sm text-[#D8E3F8]">
+            <ul className="space-y-2.5 text-sm text-[#d4d4d4]">
               <li className="flex items-start gap-2.5">
-                <MapPin className="h-4 w-4 text-[#5B9BFF] shrink-0 mt-0.5" aria-hidden="true" />
-                <span>{t(site.address, locale)}</span>
+                <MapPin className="h-4 w-4 text-[#94a8d1] shrink-0 mt-0.5" aria-hidden="true" />
+                <span className="whitespace-pre-line">{t(site.address, locale)}</span>
               </li>
               <li className="flex items-center gap-2.5">
-                <Mail className="h-4 w-4 text-[#5B9BFF] shrink-0" aria-hidden="true" />
+                <Mail className="h-4 w-4 text-[#94a8d1] shrink-0" aria-hidden="true" />
                 <a
                   href={`mailto:${site.email}`}
                   className="hover:text-white transition-colors"
@@ -142,25 +142,11 @@ export function SiteFooter({
                   {site.email}
                 </a>
               </li>
-              <li className="flex items-center gap-2.5">
-                <Phone className="h-4 w-4 text-[#5B9BFF] shrink-0" aria-hidden="true" />
-                <span>{site.phone}</span>
-              </li>
             </ul>
-            <div className="pt-1 flex flex-wrap gap-2">
-              {["[Social Link 1]", "[Social Link 2]", "[Social Link 3]"].map((social) => (
-                <span
-                  key={social}
-                  className="rounded border border-[#1B2845] bg-[#0B1224] px-2.5 py-1 text-xs text-[#D8E3F8]"
-                >
-                  {social}
-                </span>
-              ))}
-            </div>
             <button
               type="button"
               onClick={() => openExpertModal()}
-              className="w-full sm:w-auto rounded-lg bg-[#0B5FFF] px-4 py-2 text-xs font-semibold text-white hover:bg-[#5B9BFF] hover:text-[#050914] transition-colors cursor-pointer"
+              className="w-full sm:w-auto rounded-sm bg-[#005eab] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#004b8a] transition-colors cursor-pointer"
             >
               {dict.talkToExpert}
             </button>
@@ -168,7 +154,7 @@ export function SiteFooter({
         </div>
 
         {/* Legal Row */}
-        <div className="mt-12 pt-8 border-t border-[#1B2845] flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 text-xs text-[#D8E3F8]">
+        <div className="mt-12 pt-8 border-t border-[#2e2e2e] flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 text-xs text-[#b8b8b8]">
           <p>{dict.footer.copyright}</p>
           <nav
             aria-label={dict.footer.legalHeading}
@@ -189,7 +175,7 @@ export function SiteFooter({
             <button
               type="button"
               onClick={openCookieModal}
-              className="inline-flex items-center gap-1 text-[#5B9BFF] hover:text-white underline-offset-4 hover:underline cursor-pointer"
+              className="inline-flex items-center gap-1 text-[#94a8d1] hover:text-white underline-offset-4 hover:underline cursor-pointer"
             >
               <SlidersHorizontal className="h-3 w-3" aria-hidden="true" />
               {dict.footer.cookieSettings}

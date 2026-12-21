@@ -87,13 +87,13 @@ export default async function InsightDetailPage({
         description={t(item.summary, locale)}
       />
 
-      <article className="bg-white py-16 border-b border-[#DCE5F2]">
+      <article className="bg-white py-16 border-b border-[#e6e6e6]">
         <div className="oi-container max-w-4xl space-y-8">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DCE5F2] pb-4 text-sm text-[#4E5B73]">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e6e6e6] pb-4 text-sm text-[#5e5e5e]">
             <span>{item.authorPlaceholder}</span>
             <Link
               href={localePath(locale, "/insights")}
-              className="inline-flex items-center gap-1.5 font-semibold text-[#0745C4] hover:text-[#050914]"
+              className="inline-flex items-center gap-1.5 font-semibold text-[#004b8a] hover:text-[#192f59]"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               {locale === "de" ? "Alle Insights" : "All Insights"}
@@ -101,7 +101,7 @@ export default async function InsightDetailPage({
           </div>
 
           {item.imageUrl && (
-            <div className="aspect-[16/9] max-h-96 w-full overflow-hidden rounded-xl border border-[#DCE5F2] bg-[#050914]">
+            <div className="aspect-[16/9] max-h-96 w-full overflow-hidden rounded-sm border border-[#e6e6e6] bg-[#192f59]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={item.imageUrl}
@@ -111,7 +111,7 @@ export default async function InsightDetailPage({
             </div>
           )}
 
-          <div className="space-y-5 text-base text-[#2C3649] leading-relaxed">
+          <div className="space-y-5 text-base text-[#3e3e3e] leading-relaxed">
             {tList(item.body, locale).map((para, idx) => (
               <p key={idx}>{para}</p>
             ))}
@@ -126,7 +126,7 @@ export default async function InsightDetailPage({
           )}
 
           {item.isGatedReport && (
-            <div className="rounded-2xl border border-[#DCE5F2] bg-[#F4F7FC] p-6 sm:p-8 mt-8">
+            <div className="rounded border border-[#e6e6e6] bg-[#f3f3f3] p-6 sm:p-8 mt-8">
               <SmartForm
                 formNumber={3}
                 locale={locale}

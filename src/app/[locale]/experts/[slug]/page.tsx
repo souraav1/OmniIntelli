@@ -95,7 +95,7 @@ export default async function ExpertDetailPage({
         />
         <a
           href="#project-enquiry"
-          className="inline-flex items-center gap-2 rounded-lg border border-white/30 bg-[#0B1224] px-5 py-3 text-sm font-semibold text-white hover:border-[#5B9BFF] transition-colors"
+          className="inline-flex items-center gap-2 rounded-sm border border-white/30 bg-[#1a2742] px-5 py-3 text-sm font-semibold text-white hover:border-[#94a8d1] transition-colors"
         >
           {locale === "de"
             ? "Projekt mit diesem Experten anfragen"
@@ -103,7 +103,7 @@ export default async function ExpertDetailPage({
         </a>
       </PageHero>
 
-      <section className="bg-white py-16 border-b border-[#DCE5F2]">
+      <section className="bg-white py-16 border-b border-[#e6e6e6]">
         <div className="oi-container grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-4 space-y-6">
             <PlaceholderMediaFrame
@@ -114,16 +114,16 @@ export default async function ExpertDetailPage({
               alt={expert.displayName}
             />
 
-            <div className="rounded-xl border border-[#DCE5F2] bg-[#F4F7FC] p-5 space-y-4">
+            <div className="rounded-sm border border-[#e6e6e6] bg-[#f3f3f3] p-5 space-y-4">
               <div>
-                <h2 className="text-xs font-bold uppercase tracking-wider text-[#0745C4]">
+                <h2 className="text-xs font-bold uppercase tracking-wider text-[#004b8a]">
                   {locale === "de" ? "Kompetenzen" : "Expertise tags"}
                 </h2>
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   {expert.expertiseTags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded border border-[#DCE5F2] bg-white px-2.5 py-1 text-xs font-medium text-[#050914]"
+                      className="rounded border border-[#e6e6e6] bg-white px-2.5 py-1 text-xs font-medium text-[#192f59]"
                     >
                       {tag}
                     </span>
@@ -132,17 +132,17 @@ export default async function ExpertDetailPage({
               </div>
 
               <div>
-                <h2 className="text-xs font-bold uppercase tracking-wider text-[#0745C4] flex items-center gap-1.5">
+                <h2 className="text-xs font-bold uppercase tracking-wider text-[#004b8a] flex items-center gap-1.5">
                   <Globe className="h-3.5 w-3.5" aria-hidden="true" />
                   {locale === "de" ? "Sprachen" : "Languages"}
                 </h2>
-                <p className="mt-1 text-sm text-[#050914]">
+                <p className="mt-1 text-sm text-[#192f59]">
                   {expert.languages.join(", ")}
                 </p>
               </div>
 
-              <div className="rounded-lg border border-[#0B5FFF]/30 bg-white p-3 text-xs text-[#323B4D] flex items-start gap-2">
-                <Lock className="h-4 w-4 text-[#0745C4] shrink-0 mt-0.5" />
+              <div className="rounded-sm border border-[#005eab]/30 bg-white p-3 text-xs text-[#3e3e3e] flex items-start gap-2">
+                <Lock className="h-4 w-4 text-[#004b8a] shrink-0 mt-0.5" />
                 <span>
                   {locale === "de"
                     ? "Aus Compliance-Gründen werden keine persönlichen Kontaktdaten veröffentlicht. Jede Anfrage wird direkt von OmniIntelli koordiniert."
@@ -153,7 +153,7 @@ export default async function ExpertDetailPage({
 
             <Link
               href={localePath(locale, "/experts")}
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0745C4] hover:text-[#050914]"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#004b8a] hover:text-[#192f59]"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               {locale === "de"
@@ -163,32 +163,32 @@ export default async function ExpertDetailPage({
           </div>
 
           <div className="lg:col-span-8 space-y-8">
-            <div className="rounded-xl border border-[#DCE5F2] bg-[#F4F7FC] p-6">
-              <h2 className="font-display text-xl font-bold text-[#050914]">
+            <div className="rounded-sm border border-[#e6e6e6] bg-[#f3f3f3] p-6">
+              <h2 className="font-display text-xl font-bold text-[#192f59]">
                 {locale === "de" ? "Profil & Biografie" : "Biography (Annex A)"}
               </h2>
-              <p className="mt-3 text-sm sm:text-base text-[#323B4D] leading-relaxed">
+              <p className="mt-3 text-sm sm:text-base text-[#3e3e3e] leading-relaxed">
                 {t(expert.bio, locale)}
               </p>
             </div>
 
             <div>
-              <h2 className="font-display text-xl font-bold text-[#050914] mb-4">
+              <h2 className="font-display text-xl font-bold text-[#192f59] mb-4">
                 {locale === "de" ? "Ausgewählte Projekte" : "Past projects"}
               </h2>
               <div className="space-y-4">
                 {expert.pastProjects.map((proj, idx) => (
                   <div
                     key={idx}
-                    className="rounded-xl border border-[#DCE5F2] bg-white p-5"
+                    className="rounded-sm border border-[#e6e6e6] bg-white p-5"
                   >
-                    <span className="inline-block text-[11px] font-semibold uppercase tracking-wider text-[#0B5FFF]">
+                    <span className="inline-block text-[11px] font-semibold uppercase tracking-wider text-[#005eab]">
                       {t(proj.sector, locale)}
                     </span>
-                    <h3 className="mt-1 font-display text-base font-bold text-[#050914]">
+                    <h3 className="mt-1 font-display text-base font-bold text-[#192f59]">
                       {t(proj.title, locale)}
                     </h3>
-                    <p className="mt-1.5 text-sm text-[#323B4D]">
+                    <p className="mt-1.5 text-sm text-[#3e3e3e]">
                       {t(proj.summary, locale)}
                     </p>
                   </div>
@@ -197,27 +197,27 @@ export default async function ExpertDetailPage({
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              <div className="rounded-xl border border-[#DCE5F2] bg-[#F4F7FC] p-5">
-                <h2 className="font-display text-base font-bold text-[#050914] flex items-center gap-2">
-                  <Award className="h-4 w-4 text-[#0B5FFF]" aria-hidden="true" />
+              <div className="rounded-sm border border-[#e6e6e6] bg-[#f3f3f3] p-5">
+                <h2 className="font-display text-base font-bold text-[#192f59] flex items-center gap-2">
+                  <Award className="h-4 w-4 text-[#005eab]" aria-hidden="true" />
                   {locale === "de" ? "Wesentliche Erfolge" : "Key achievements"}
                 </h2>
-                <ul className="mt-3 space-y-2 text-sm text-[#323B4D]">
+                <ul className="mt-3 space-y-2 text-sm text-[#3e3e3e]">
                   {tList(expert.keyAchievements, locale).map((item) => (
                     <li key={item}>• {item}</li>
                   ))}
                 </ul>
               </div>
 
-              <div className="rounded-xl border border-[#DCE5F2] bg-[#F4F7FC] p-5">
-                <h2 className="font-display text-base font-bold text-[#050914] flex items-center gap-2">
+              <div className="rounded-sm border border-[#e6e6e6] bg-[#f3f3f3] p-5">
+                <h2 className="font-display text-base font-bold text-[#192f59] flex items-center gap-2">
                   <BookOpen
-                    className="h-4 w-4 text-[#0B5FFF]"
+                    className="h-4 w-4 text-[#005eab]"
                     aria-hidden="true"
                   />
                   {locale === "de" ? "Publikationen" : "Publications"}
                 </h2>
-                <ul className="mt-3 space-y-2 text-sm text-[#323B4D]">
+                <ul className="mt-3 space-y-2 text-sm text-[#3e3e3e]">
                   {tList(expert.publications, locale).map((pub) => (
                     <li key={pub}>• {pub}</li>
                   ))}
@@ -228,9 +228,9 @@ export default async function ExpertDetailPage({
         </div>
       </section>
 
-      <section id="project-enquiry" className="bg-[#F4F7FC] py-16">
+      <section id="project-enquiry" className="bg-[#f3f3f3] py-16">
         <div className="oi-container max-w-4xl">
-          <div className="rounded-2xl border border-[#DCE5F2] bg-white p-6 sm:p-8 shadow-sm">
+          <div className="rounded border border-[#e6e6e6] bg-white p-6 sm:p-8 shadow-sm">
             <SmartForm formNumber={7} locale={locale} />
           </div>
         </div>

@@ -79,10 +79,10 @@ export function ProductsCatalogEditor({
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h3 className="font-display text-lg font-bold text-[#050914]">
+          <h3 className="font-display text-lg font-bold text-[#192f59]">
             Products Catalogue ({cms.products.length})
           </h3>
-          <p className="text-xs text-[#4E5B73]">
+          <p className="text-xs text-[#5e5e5e]">
             Add, edit or delete products and upload screenshots. Changes also
             update product dropdowns in Forms 5 &amp; 6.
           </p>
@@ -90,7 +90,7 @@ export function ProductsCatalogEditor({
         <button
           type="button"
           onClick={addProduct}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-[#050914] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#0B5FFF] cursor-pointer"
+          className="inline-flex items-center gap-1.5 rounded-sm bg-[#192f59] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#005eab] cursor-pointer"
         >
           <Plus className="h-4 w-4" aria-hidden="true" />
           Add Product
@@ -103,9 +103,9 @@ export function ProductsCatalogEditor({
           return (
             <div
               key={`${prod.slug}-${idx}`}
-              className="rounded-xl border border-[#DCE5F2] bg-[#F4F7FC] overflow-hidden"
+              className="rounded-sm border border-[#e6e6e6] bg-[#f3f3f3] overflow-hidden"
             >
-              <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 bg-white border-b border-[#DCE5F2]">
+              <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 bg-white border-b border-[#e6e6e6]">
                 <button
                   type="button"
                   onClick={() =>
@@ -114,18 +114,18 @@ export function ProductsCatalogEditor({
                   className="flex items-center gap-2 text-left cursor-pointer"
                 >
                   {isOpen ? (
-                    <ChevronUp className="h-4 w-4 text-[#0B5FFF]" />
+                    <ChevronUp className="h-4 w-4 text-[#005eab]" />
                   ) : (
-                    <ChevronDown className="h-4 w-4 text-[#4E5B73]" />
+                    <ChevronDown className="h-4 w-4 text-[#5e5e5e]" />
                   )}
-                  <span className="font-display text-sm font-bold text-[#050914]">
+                  <span className="font-display text-sm font-bold text-[#192f59]">
                     {prod.name.en}
                   </span>
-                  <span className="rounded bg-[#EBF2FF] px-2 py-0.5 text-[11px] font-semibold text-[#0745C4]">
+                  <span className="rounded bg-[#eef3f8] px-2 py-0.5 text-[11px] font-semibold text-[#004b8a]">
                     {prod.category.en}
                   </span>
                   {prod.imageUrl && (
-                    <span className="rounded bg-[#050914] px-2 py-0.5 text-[10px] font-semibold text-white">
+                    <span className="rounded bg-[#192f59] px-2 py-0.5 text-[10px] font-semibold text-white">
                       Has Image
                     </span>
                   )}
@@ -135,7 +135,7 @@ export function ProductsCatalogEditor({
                   type="button"
                   onClick={() => deleteProduct(idx)}
                   aria-label={`Delete ${prod.name.en}`}
-                  className="inline-flex items-center gap-1 rounded-md border border-[#DCE5F2] px-2.5 py-1 text-xs font-semibold text-[#050914] hover:border-red-600 hover:text-red-700 cursor-pointer"
+                  className="inline-flex items-center gap-1 rounded-md border border-[#e6e6e6] px-2.5 py-1 text-xs font-semibold text-[#192f59] hover:border-red-600 hover:text-red-700 cursor-pointer"
                 >
                   <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                   Delete
@@ -163,7 +163,7 @@ export function ProductsCatalogEditor({
                           updateProduct(idx, { slug: nextSlug });
                           setExpandedSlug(nextSlug);
                         }}
-                        className="w-full rounded-lg border border-[#B8C8E3] bg-white px-3 py-1.5 text-xs font-mono"
+                        className="w-full rounded-sm border border-[#cfd6e0] bg-white px-3 py-1.5 text-xs font-mono"
                       />
                     </div>
                     <div>
@@ -179,7 +179,7 @@ export function ProductsCatalogEditor({
                             categorySlug: slugify(e.target.value, "cat"),
                           })
                         }
-                        className="w-full rounded-lg border border-[#B8C8E3] bg-white px-3 py-1.5 text-xs"
+                        className="w-full rounded-sm border border-[#cfd6e0] bg-white px-3 py-1.5 text-xs"
                       />
                     </div>
                     <div>
@@ -194,7 +194,7 @@ export function ProductsCatalogEditor({
                             category: { ...prod.category, de: e.target.value },
                           })
                         }
-                        className="w-full rounded-lg border border-[#B8C8E3] bg-white px-3 py-1.5 text-xs"
+                        className="w-full rounded-sm border border-[#cfd6e0] bg-white px-3 py-1.5 text-xs"
                       />
                     </div>
                   </div>
@@ -212,7 +212,7 @@ export function ProductsCatalogEditor({
                             name: { ...prod.name, en: e.target.value },
                           })
                         }
-                        className="w-full rounded-lg border border-[#B8C8E3] bg-white px-3 py-1.5 text-sm"
+                        className="w-full rounded-sm border border-[#cfd6e0] bg-white px-3 py-1.5 text-sm"
                       />
                     </div>
                     <div>
@@ -227,7 +227,7 @@ export function ProductsCatalogEditor({
                             name: { ...prod.name, de: e.target.value },
                           })
                         }
-                        className="w-full rounded-lg border border-[#B8C8E3] bg-white px-3 py-1.5 text-sm"
+                        className="w-full rounded-sm border border-[#cfd6e0] bg-white px-3 py-1.5 text-sm"
                       />
                     </div>
 
@@ -243,7 +243,7 @@ export function ProductsCatalogEditor({
                             tagline: { ...prod.tagline, en: e.target.value },
                           })
                         }
-                        className="w-full rounded-lg border border-[#B8C8E3] bg-white px-3 py-1.5 text-xs"
+                        className="w-full rounded-sm border border-[#cfd6e0] bg-white px-3 py-1.5 text-xs"
                       />
                     </div>
                     <div>
@@ -258,7 +258,7 @@ export function ProductsCatalogEditor({
                             tagline: { ...prod.tagline, de: e.target.value },
                           })
                         }
-                        className="w-full rounded-lg border border-[#B8C8E3] bg-white px-3 py-1.5 text-xs"
+                        className="w-full rounded-sm border border-[#cfd6e0] bg-white px-3 py-1.5 text-xs"
                       />
                     </div>
 
@@ -277,7 +277,7 @@ export function ProductsCatalogEditor({
                             },
                           })
                         }
-                        className="w-full rounded-lg border border-[#B8C8E3] bg-white px-3 py-1.5 text-xs"
+                        className="w-full rounded-sm border border-[#cfd6e0] bg-white px-3 py-1.5 text-xs"
                       />
                     </div>
                     <div>
@@ -295,7 +295,7 @@ export function ProductsCatalogEditor({
                             },
                           })
                         }
-                        className="w-full rounded-lg border border-[#B8C8E3] bg-white px-3 py-1.5 text-xs"
+                        className="w-full rounded-sm border border-[#cfd6e0] bg-white px-3 py-1.5 text-xs"
                       />
                     </div>
 
@@ -314,7 +314,7 @@ export function ProductsCatalogEditor({
                             },
                           })
                         }
-                        className="w-full rounded-lg border border-[#B8C8E3] bg-white px-3 py-1.5 text-xs"
+                        className="w-full rounded-sm border border-[#cfd6e0] bg-white px-3 py-1.5 text-xs"
                       />
                     </div>
                     <div>
@@ -332,7 +332,7 @@ export function ProductsCatalogEditor({
                             },
                           })
                         }
-                        className="w-full rounded-lg border border-[#B8C8E3] bg-white px-3 py-1.5 text-xs"
+                        className="w-full rounded-sm border border-[#cfd6e0] bg-white px-3 py-1.5 text-xs"
                       />
                     </div>
 
@@ -351,7 +351,7 @@ export function ProductsCatalogEditor({
                             },
                           })
                         }
-                        className="w-full rounded-lg border border-[#B8C8E3] bg-white px-3 py-1.5 text-xs"
+                        className="w-full rounded-sm border border-[#cfd6e0] bg-white px-3 py-1.5 text-xs"
                       />
                     </div>
                     <div>
@@ -369,7 +369,7 @@ export function ProductsCatalogEditor({
                             },
                           })
                         }
-                        className="w-full rounded-lg border border-[#B8C8E3] bg-white px-3 py-1.5 text-xs mb-2"
+                        className="w-full rounded-sm border border-[#cfd6e0] bg-white px-3 py-1.5 text-xs mb-2"
                       />
                       <input
                         type="text"
@@ -383,7 +383,7 @@ export function ProductsCatalogEditor({
                           })
                         }
                         placeholder="Image / video caption"
-                        className="w-full rounded-lg border border-[#B8C8E3] bg-white px-3 py-1.5 text-xs"
+                        className="w-full rounded-sm border border-[#cfd6e0] bg-white px-3 py-1.5 text-xs"
                       />
                     </div>
                   </div>
@@ -472,20 +472,20 @@ export function ServicesAndInsightsEditor({
   return (
     <div className="space-y-8">
       {/* Services Catalogue */}
-      <div className="rounded-2xl border border-[#DCE5F2] bg-white p-6 space-y-4">
+      <div className="rounded border border-[#e6e6e6] bg-white p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h3 className="font-display text-lg font-bold">
               Services Catalogue ({cms.services.length})
             </h3>
-            <p className="text-xs text-[#4E5B73]">
+            <p className="text-xs text-[#5e5e5e]">
               Add, edit or delete service lines (also updates Form 7 options).
             </p>
           </div>
           <button
             type="button"
             onClick={addService}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#050914] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#0B5FFF] cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-sm bg-[#192f59] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#005eab] cursor-pointer"
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
             Add Service
@@ -498,20 +498,20 @@ export function ServicesAndInsightsEditor({
             return (
               <div
                 key={`${srv.slug}-${idx}`}
-                className="rounded-xl border border-[#DCE5F2] bg-[#F4F7FC] overflow-hidden"
+                className="rounded-sm border border-[#e6e6e6] bg-[#f3f3f3] overflow-hidden"
               >
-                <div className="flex items-center justify-between gap-3 bg-white px-4 py-2.5 border-b border-[#DCE5F2]">
+                <div className="flex items-center justify-between gap-3 bg-white px-4 py-2.5 border-b border-[#e6e6e6]">
                   <button
                     type="button"
                     onClick={() => setOpenService(isOpen ? null : srv.slug)}
                     className="flex items-center gap-2 text-sm font-bold cursor-pointer"
                   >
                     {isOpen ? (
-                      <ChevronUp className="h-4 w-4 text-[#0B5FFF]" />
+                      <ChevronUp className="h-4 w-4 text-[#005eab]" />
                     ) : (
-                      <ChevronDown className="h-4 w-4 text-[#4E5B73]" />
+                      <ChevronDown className="h-4 w-4 text-[#5e5e5e]" />
                     )}
-                    <span className="font-mono text-xs text-[#0B5FFF]">
+                    <span className="font-mono text-xs text-[#005eab]">
                       {srv.number}
                     </span>
                     <span>{srv.title.en}</span>
@@ -519,7 +519,7 @@ export function ServicesAndInsightsEditor({
                   <button
                     type="button"
                     onClick={() => deleteService(idx)}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#050914] hover:text-red-700 cursor-pointer"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#192f59] hover:text-red-700 cursor-pointer"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                     Delete
@@ -540,7 +540,7 @@ export function ServicesAndInsightsEditor({
                             title: { ...srv.title, en: e.target.value },
                           })
                         }
-                        className="w-full rounded border border-[#B8C8E3] bg-white px-3 py-1.5"
+                        className="w-full rounded border border-[#cfd6e0] bg-white px-3 py-1.5"
                       />
                     </div>
                     <div>
@@ -555,7 +555,7 @@ export function ServicesAndInsightsEditor({
                             title: { ...srv.title, de: e.target.value },
                           })
                         }
-                        className="w-full rounded border border-[#B8C8E3] bg-white px-3 py-1.5"
+                        className="w-full rounded border border-[#cfd6e0] bg-white px-3 py-1.5"
                       />
                     </div>
                     <div>
@@ -574,7 +574,7 @@ export function ServicesAndInsightsEditor({
                             overview: { ...srv.overview, en: e.target.value },
                           })
                         }
-                        className="w-full rounded border border-[#B8C8E3] bg-white px-3 py-1.5"
+                        className="w-full rounded border border-[#cfd6e0] bg-white px-3 py-1.5"
                       />
                     </div>
                     <div>
@@ -592,7 +592,7 @@ export function ServicesAndInsightsEditor({
                             },
                           })
                         }
-                        className="w-full rounded border border-[#B8C8E3] bg-white px-3 py-1.5"
+                        className="w-full rounded border border-[#cfd6e0] bg-white px-3 py-1.5"
                       />
                     </div>
                   </div>
@@ -604,14 +604,14 @@ export function ServicesAndInsightsEditor({
       </div>
 
       {/* Insights, Reports & Case Studies */}
-      <div className="rounded-2xl border border-[#DCE5F2] bg-white p-6 space-y-4">
+      <div className="rounded border border-[#e6e6e6] bg-white p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h3 className="font-display text-lg font-bold">
               Insights, Reports, EU Projects &amp; Case Studies (
               {cms.insights.length})
             </h3>
-            <p className="text-xs text-[#4E5B73]">
+            <p className="text-xs text-[#5e5e5e]">
               Publish articles, gated industry reports, EU project news and
               client case studies with cover images.
             </p>
@@ -619,7 +619,7 @@ export function ServicesAndInsightsEditor({
           <button
             type="button"
             onClick={addInsight}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#050914] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#0B5FFF] cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-sm bg-[#192f59] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#005eab] cursor-pointer"
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
             Add Insight / Case Study
@@ -632,20 +632,20 @@ export function ServicesAndInsightsEditor({
             return (
               <div
                 key={`${ins.slug}-${idx}`}
-                className="rounded-xl border border-[#DCE5F2] bg-[#F4F7FC] overflow-hidden"
+                className="rounded-sm border border-[#e6e6e6] bg-[#f3f3f3] overflow-hidden"
               >
-                <div className="flex items-center justify-between gap-3 bg-white px-4 py-2.5 border-b border-[#DCE5F2]">
+                <div className="flex items-center justify-between gap-3 bg-white px-4 py-2.5 border-b border-[#e6e6e6]">
                   <button
                     type="button"
                     onClick={() => setOpenInsight(isOpen ? null : ins.slug)}
                     className="flex items-center gap-2 text-sm font-bold text-left cursor-pointer"
                   >
                     {isOpen ? (
-                      <ChevronUp className="h-4 w-4 text-[#0B5FFF]" />
+                      <ChevronUp className="h-4 w-4 text-[#005eab]" />
                     ) : (
-                      <ChevronDown className="h-4 w-4 text-[#4E5B73]" />
+                      <ChevronDown className="h-4 w-4 text-[#5e5e5e]" />
                     )}
-                    <span className="rounded bg-[#EBF2FF] px-2 py-0.5 text-[10px] font-semibold uppercase text-[#0745C4]">
+                    <span className="rounded bg-[#eef3f8] px-2 py-0.5 text-[10px] font-semibold uppercase text-[#004b8a]">
                       {ins.type}
                     </span>
                     <span>{ins.title.en}</span>
@@ -653,7 +653,7 @@ export function ServicesAndInsightsEditor({
                   <button
                     type="button"
                     onClick={() => deleteInsight(idx)}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#050914] hover:text-red-700 cursor-pointer"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#192f59] hover:text-red-700 cursor-pointer"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                     Delete
@@ -678,7 +678,7 @@ export function ServicesAndInsightsEditor({
                               type: e.target.value as InsightType,
                             })
                           }
-                          className="w-full rounded border border-[#B8C8E3] bg-white px-3 py-1.5"
+                          className="w-full rounded border border-[#cfd6e0] bg-white px-3 py-1.5"
                         >
                           <option value="report">Industry Report</option>
                           <option value="article">Expert Article</option>
@@ -698,7 +698,7 @@ export function ServicesAndInsightsEditor({
                               authorPlaceholder: e.target.value,
                             })
                           }
-                          className="w-full rounded border border-[#B8C8E3] bg-white px-3 py-1.5"
+                          className="w-full rounded border border-[#cfd6e0] bg-white px-3 py-1.5"
                         />
                       </div>
                       <div>
@@ -711,7 +711,7 @@ export function ServicesAndInsightsEditor({
                               publishedPlaceholder: e.target.value,
                             })
                           }
-                          className="w-full rounded border border-[#B8C8E3] bg-white px-3 py-1.5"
+                          className="w-full rounded border border-[#cfd6e0] bg-white px-3 py-1.5"
                         />
                       </div>
                     </div>
@@ -729,7 +729,7 @@ export function ServicesAndInsightsEditor({
                               title: { ...ins.title, en: e.target.value },
                             })
                           }
-                          className="w-full rounded border border-[#B8C8E3] bg-white px-3 py-1.5"
+                          className="w-full rounded border border-[#cfd6e0] bg-white px-3 py-1.5"
                         />
                       </div>
                       <div>
@@ -744,7 +744,7 @@ export function ServicesAndInsightsEditor({
                               title: { ...ins.title, de: e.target.value },
                             })
                           }
-                          className="w-full rounded border border-[#B8C8E3] bg-white px-3 py-1.5"
+                          className="w-full rounded border border-[#cfd6e0] bg-white px-3 py-1.5"
                         />
                       </div>
                       <div>
@@ -759,7 +759,7 @@ export function ServicesAndInsightsEditor({
                               summary: { ...ins.summary, en: e.target.value },
                             })
                           }
-                          className="w-full rounded border border-[#B8C8E3] bg-white px-3 py-1.5"
+                          className="w-full rounded border border-[#cfd6e0] bg-white px-3 py-1.5"
                         />
                       </div>
                       <div>
@@ -777,7 +777,7 @@ export function ServicesAndInsightsEditor({
                               },
                             })
                           }
-                          className="w-full rounded border border-[#B8C8E3] bg-white px-3 py-1.5"
+                          className="w-full rounded border border-[#cfd6e0] bg-white px-3 py-1.5"
                         />
                       </div>
                     </div>
@@ -792,7 +792,7 @@ export function ServicesAndInsightsEditor({
                               isGatedReport: e.target.checked,
                             })
                           }
-                          className="accent-[#0B5FFF]"
+                          className="accent-[#005eab]"
                         />
                         <span>Gated Report (Form 3)</span>
                       </label>
@@ -803,7 +803,7 @@ export function ServicesAndInsightsEditor({
                           onChange={(e) =>
                             updateInsight(idx, { isEuFunded: e.target.checked })
                           }
-                          className="accent-[#0B5FFF]"
+                          className="accent-[#005eab]"
                         />
                         <span>Show EU Funding Acknowledgement</span>
                       </label>
@@ -817,7 +817,7 @@ export function ServicesAndInsightsEditor({
                             })
                           }
                           placeholder="EU Grant ID"
-                          className="rounded border border-[#B8C8E3] bg-white px-2.5 py-1"
+                          className="rounded border border-[#cfd6e0] bg-white px-2.5 py-1"
                         />
                       )}
                     </div>
@@ -895,7 +895,7 @@ export function OrgAndCareersEditor({
   return (
     <div className="space-y-8">
       {/* Contact & Office Info */}
-      <div className="rounded-2xl border border-[#DCE5F2] bg-white p-6 space-y-4">
+      <div className="rounded border border-[#e6e6e6] bg-white p-6 space-y-4">
         <h3 className="font-display text-lg font-bold">
           Office Contact Details
         </h3>
@@ -904,8 +904,8 @@ export function OrgAndCareersEditor({
             <label className="block font-semibold mb-1">
               Office Address (EN)
             </label>
-            <input
-              type="text"
+            <textarea
+              rows={2}
               value={cms.site.address.en}
               onChange={(e) =>
                 onChange({
@@ -916,7 +916,7 @@ export function OrgAndCareersEditor({
                   },
                 })
               }
-              className="w-full rounded border border-[#B8C8E3] px-3 py-2"
+              className="w-full rounded border border-[#cfd6e0] px-3 py-2"
             />
           </div>
           <div>
@@ -930,7 +930,7 @@ export function OrgAndCareersEditor({
                   site: { ...cms.site, email: e.target.value },
                 })
               }
-              className="w-full rounded border border-[#B8C8E3] px-3 py-2"
+              className="w-full rounded border border-[#cfd6e0] px-3 py-2"
             />
           </div>
           <div>
@@ -944,14 +944,14 @@ export function OrgAndCareersEditor({
                   site: { ...cms.site, phone: e.target.value },
                 })
               }
-              className="w-full rounded border border-[#B8C8E3] px-3 py-2"
+              className="w-full rounded border border-[#cfd6e0] px-3 py-2"
             />
           </div>
         </div>
       </div>
 
       {/* Core Team with Portrait Upload */}
-      <div className="rounded-2xl border border-[#DCE5F2] bg-white p-6 space-y-4">
+      <div className="rounded border border-[#e6e6e6] bg-white p-6 space-y-4">
         <div className="flex items-center justify-between gap-3">
           <h3 className="font-display text-lg font-bold">
             Core Team ({cms.coreTeam.length})
@@ -959,7 +959,7 @@ export function OrgAndCareersEditor({
           <button
             type="button"
             onClick={addCoreMember}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#050914] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#0B5FFF] cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-sm bg-[#192f59] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#005eab] cursor-pointer"
           >
             <Plus className="h-3.5 w-3.5" />
             Add Member
@@ -970,10 +970,10 @@ export function OrgAndCareersEditor({
           {cms.coreTeam.map((member, idx) => (
             <div
               key={member.id}
-              className="rounded-xl border border-[#DCE5F2] bg-[#F4F7FC] p-4 space-y-3 text-xs"
+              className="rounded-sm border border-[#e6e6e6] bg-[#f3f3f3] p-4 space-y-3 text-xs"
             >
               <div className="flex items-center justify-between">
-                <span className="font-bold text-[#050914]">
+                <span className="font-bold text-[#192f59]">
                   {member.namePlaceholder}
                 </span>
                 <button
@@ -984,7 +984,7 @@ export function OrgAndCareersEditor({
                       coreTeam: cms.coreTeam.filter((_, i) => i !== idx),
                     })
                   }
-                  className="text-xs font-semibold text-[#050914] hover:text-red-700 cursor-pointer"
+                  className="text-xs font-semibold text-[#192f59] hover:text-red-700 cursor-pointer"
                 >
                   Delete
                 </button>
@@ -1001,7 +1001,7 @@ export function OrgAndCareersEditor({
                   updateCoreMember(idx, { namePlaceholder: e.target.value })
                 }
                 placeholder="Name"
-                className="w-full rounded border border-[#B8C8E3] bg-white px-3 py-1.5"
+                className="w-full rounded border border-[#cfd6e0] bg-white px-3 py-1.5"
               />
               <input
                 type="text"
@@ -1012,7 +1012,7 @@ export function OrgAndCareersEditor({
                   })
                 }
                 placeholder="Role (EN)"
-                className="w-full rounded border border-[#B8C8E3] bg-white px-3 py-1.5"
+                className="w-full rounded border border-[#cfd6e0] bg-white px-3 py-1.5"
               />
               <input
                 type="text"
@@ -1023,7 +1023,7 @@ export function OrgAndCareersEditor({
                   })
                 }
                 placeholder="One-line focus (EN)"
-                className="w-full rounded border border-[#B8C8E3] bg-white px-3 py-1.5"
+                className="w-full rounded border border-[#cfd6e0] bg-white px-3 py-1.5"
               />
             </div>
           ))}
@@ -1031,7 +1031,7 @@ export function OrgAndCareersEditor({
       </div>
 
       {/* Partners with Logo Upload */}
-      <div className="rounded-2xl border border-[#DCE5F2] bg-white p-6 space-y-4">
+      <div className="rounded border border-[#e6e6e6] bg-white p-6 space-y-4">
         <div className="flex items-center justify-between gap-3">
           <h3 className="font-display text-lg font-bold">
             Partners &amp; Memberships ({cms.partners.length})
@@ -1039,7 +1039,7 @@ export function OrgAndCareersEditor({
           <button
             type="button"
             onClick={addPartner}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#050914] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#0B5FFF] cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-sm bg-[#192f59] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#005eab] cursor-pointer"
           >
             <Plus className="h-3.5 w-3.5" />
             Add Partner
@@ -1050,7 +1050,7 @@ export function OrgAndCareersEditor({
           {cms.partners.map((partner, idx) => (
             <div
               key={partner.id}
-              className="rounded-xl border border-[#DCE5F2] bg-[#F4F7FC] p-4 space-y-3 text-xs"
+              className="rounded-sm border border-[#e6e6e6] bg-[#f3f3f3] p-4 space-y-3 text-xs"
             >
               <div className="flex items-center justify-between">
                 <select
@@ -1060,7 +1060,7 @@ export function OrgAndCareersEditor({
                       group: e.target.value as PartnerPlaceholder["group"],
                     })
                   }
-                  className="rounded border border-[#B8C8E3] bg-white px-2 py-1 font-semibold"
+                  className="rounded border border-[#cfd6e0] bg-white px-2 py-1 font-semibold"
                 >
                   <option value="university">University</option>
                   <option value="eu-consortium">EU Consortium</option>
@@ -1075,7 +1075,7 @@ export function OrgAndCareersEditor({
                       partners: cms.partners.filter((_, i) => i !== idx),
                     })
                   }
-                  className="text-xs font-semibold text-[#050914] hover:text-red-700 cursor-pointer"
+                  className="text-xs font-semibold text-[#192f59] hover:text-red-700 cursor-pointer"
                 >
                   Delete
                 </button>
@@ -1097,7 +1097,7 @@ export function OrgAndCareersEditor({
                   })
                 }
                 placeholder="Partner name"
-                className="w-full rounded border border-[#B8C8E3] bg-white px-3 py-1.5"
+                className="w-full rounded border border-[#cfd6e0] bg-white px-3 py-1.5"
               />
             </div>
           ))}
@@ -1105,7 +1105,7 @@ export function OrgAndCareersEditor({
       </div>
 
       {/* Careers Open Roles */}
-      <div className="rounded-2xl border border-[#DCE5F2] bg-white p-6 space-y-4">
+      <div className="rounded border border-[#e6e6e6] bg-white p-6 space-y-4">
         <div className="flex items-center justify-between gap-3">
           <h3 className="font-display text-lg font-bold">
             Open Job Roles ({cms.jobs.length})
@@ -1113,7 +1113,7 @@ export function OrgAndCareersEditor({
           <button
             type="button"
             onClick={addJob}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#050914] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#0B5FFF] cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-sm bg-[#192f59] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#005eab] cursor-pointer"
           >
             <Plus className="h-3.5 w-3.5" />
             Add Role
@@ -1124,7 +1124,7 @@ export function OrgAndCareersEditor({
           {cms.jobs.map((job, idx) => (
             <div
               key={job.id}
-              className="rounded-xl border border-[#DCE5F2] bg-[#F4F7FC] p-4 space-y-3 text-xs"
+              className="rounded-sm border border-[#e6e6e6] bg-[#f3f3f3] p-4 space-y-3 text-xs"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <label className="inline-flex items-center gap-1.5 font-semibold cursor-pointer">
@@ -1134,7 +1134,7 @@ export function OrgAndCareersEditor({
                     onChange={(e) =>
                       updateJob(idx, { isOpen: e.target.checked })
                     }
-                    className="accent-[#0B5FFF]"
+                    className="accent-[#005eab]"
                   />
                   <span>Published on /careers</span>
                 </label>
@@ -1146,7 +1146,7 @@ export function OrgAndCareersEditor({
                       jobs: cms.jobs.filter((_, i) => i !== idx),
                     })
                   }
-                  className="inline-flex items-center gap-1 font-semibold text-[#050914] hover:text-red-700 cursor-pointer"
+                  className="inline-flex items-center gap-1 font-semibold text-[#192f59] hover:text-red-700 cursor-pointer"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
                   Delete
@@ -1162,7 +1162,7 @@ export function OrgAndCareersEditor({
                     })
                   }
                   placeholder="Role title (EN)"
-                  className="rounded border border-[#B8C8E3] bg-white px-3 py-1.5"
+                  className="rounded border border-[#cfd6e0] bg-white px-3 py-1.5"
                 />
                 <input
                   type="text"
@@ -1173,7 +1173,7 @@ export function OrgAndCareersEditor({
                     })
                   }
                   placeholder="Location"
-                  className="rounded border border-[#B8C8E3] bg-white px-3 py-1.5"
+                  className="rounded border border-[#cfd6e0] bg-white px-3 py-1.5"
                 />
                 <input
                   type="text"
@@ -1184,7 +1184,7 @@ export function OrgAndCareersEditor({
                     })
                   }
                   placeholder="Contract type"
-                  className="rounded border border-[#B8C8E3] bg-white px-3 py-1.5"
+                  className="rounded border border-[#cfd6e0] bg-white px-3 py-1.5"
                 />
                 <input
                   type="text"
@@ -1195,7 +1195,7 @@ export function OrgAndCareersEditor({
                     })
                   }
                   placeholder="Department"
-                  className="rounded border border-[#B8C8E3] bg-white px-3 py-1.5"
+                  className="rounded border border-[#cfd6e0] bg-white px-3 py-1.5"
                 />
               </div>
               <textarea
@@ -1207,7 +1207,7 @@ export function OrgAndCareersEditor({
                   })
                 }
                 placeholder="Short summary (EN)"
-                className="w-full rounded border border-[#B8C8E3] bg-white px-3 py-1.5"
+                className="w-full rounded border border-[#cfd6e0] bg-white px-3 py-1.5"
               />
             </div>
           ))}

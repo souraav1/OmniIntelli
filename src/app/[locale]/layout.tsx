@@ -45,7 +45,7 @@ export default async function LocaleLayout({
 
   return (
     <SiteProvider locale={locale}>
-      <div lang={locale} className="min-h-screen flex flex-col bg-white text-[#050914]">
+      <div lang={locale} className="min-h-screen flex flex-col bg-white text-[#192f59]">
         <JsonLd data={orgSchema} />
         <SiteHeader locale={locale} />
         <main id="main-content" className="flex-1">

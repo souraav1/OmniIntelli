@@ -17,10 +17,10 @@ export function TalkTriggerButton({
 
   const classes =
     variant === "outline"
-      ? "inline-flex items-center gap-2 rounded-lg border border-white/40 px-5 py-3 text-sm font-semibold text-white hover:bg-white hover:text-[#050914] transition-colors cursor-pointer"
+      ? "inline-flex items-center gap-2 rounded-sm border border-white/40 px-5 py-3 text-sm font-semibold text-white hover:bg-white hover:text-[#192f59] transition-colors cursor-pointer"
       : variant === "dark"
-        ? "inline-flex items-center gap-2 rounded-lg bg-[#050914] px-5 py-3 text-sm font-semibold text-white hover:bg-[#0B5FFF] transition-colors cursor-pointer"
-        : "inline-flex items-center gap-2 rounded-lg bg-[#0B5FFF] px-5 py-3 text-sm font-semibold text-white hover:bg-[#5B9BFF] hover:text-[#050914] transition-colors cursor-pointer";
+        ? "inline-flex items-center gap-2 rounded-sm bg-[#192f59] px-5 py-3 text-sm font-semibold text-white hover:bg-[#005eab] transition-colors cursor-pointer"
+        : "inline-flex items-center gap-2 rounded-sm bg-[#005eab] px-5 py-3 text-sm font-semibold text-white hover:bg-[#94a8d1] hover:text-[#192f59] transition-colors cursor-pointer";
 
   return (
     <button

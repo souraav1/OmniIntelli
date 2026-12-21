@@ -54,7 +54,7 @@ export default async function HomePage({
 
   const featuredEuProject =
     cms.insights.find((i) => i.type === "project-news") ?? cms.insights[3];
-  const featuredProduct = cms.products[2] ?? cms.products[0];
+  const featuredProduct = cms.products[0];
   const featuredCase =
     cms.insights.find((i) => i.type === "case-study") ?? cms.insights[4];
 
@@ -120,20 +120,32 @@ export default async function HomePage({
     <>
       <JsonLd data={websiteSchema} />
 
-      {/* 1. HERO */}
-      <section className="relative overflow-hidden bg-[#050914] text-white oi-blueprint-grid-dark border-b border-[#1B2845]">
-        <div className="oi-container py-16 sm:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-7 space-y-6">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#5B9BFF]/40 bg-[#0B1224] px-3.5 py-1.5 text-xs font-semibold text-[#5B9BFF]">
-              <span className="h-2 w-2 rounded-full bg-[#0B5FFF]" />
-              <span>{t(activeTagline, locale)}</span>
-            </div>
+      {/* 1. HERO (Full-bleed editorial photography inspired by esdst.eu) */}
+      <section className="relative overflow-hidden bg-[#192f59] text-white border-b-4 border-[#005eab]">
+        {/* Background Photo + Institutional Navy Scrim */}
+        <div className="absolute inset-0" aria-hidden="true">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/hero-collaboration.jpg"
+            alt=""
+            className="h-full w-full object-cover object-[70%_25%]"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#192f59]/95 via-[#192f59]/82 to-[#192f59]/35" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#192f59]/85 via-transparent to-[#192f59]/35" />
+        </div>
 
-            <h1 className="font-display text-3xl sm:text-5xl lg:text-[3.25rem] font-bold leading-[1.1] tracking-tight text-white">
+        {/* Main Hero Content */}
+        <div className="relative z-10 oi-container pt-20 pb-14 sm:pt-28 sm:pb-20">
+          <div className="max-w-2xl space-y-6">
+            <p className="inline-flex items-center border-l-4 border-[#005eab] pl-3 text-xs font-semibold uppercase tracking-widest text-[#e4eaf4]">
+              {t(activeTagline, locale)}
+            </p>
+
+            <h1 className="font-display text-3xl sm:text-5xl lg:text-[3.35rem] font-bold leading-[1.12] text-white drop-shadow-sm">
               {t(cms.site.heroHeadline, locale)}
             </h1>
 
-            <p className="text-base sm:text-xl text-[#D8E3F8] leading-relaxed max-w-2xl">
+            <p className="text-base sm:text-lg text-[#e4eaf4] leading-relaxed max-w-xl">
               {t(cms.site.heroBody, locale)}
             </p>
 
@@ -141,163 +153,120 @@ export default async function HomePage({
               <TalkTriggerButton label={dict.home.heroCtaPrimary} />
               <a
                 href="#featured-work"
-                className="inline-flex items-center gap-2 rounded-lg border border-white/30 bg-[#0B1224] px-5 py-3 text-sm font-semibold text-white hover:border-[#5B9BFF] hover:text-[#5B9BFF] transition-colors"
+                className="inline-flex items-center gap-2 rounded-sm border border-white/50 bg-[#192f59]/70 backdrop-blur-[2px] px-5 py-3 text-sm font-semibold text-white hover:bg-white hover:text-[#192f59] transition-colors"
               >
                 {dict.home.heroCtaSecondary}
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>
           </div>
+        </div>
 
-          {/* Geometric Bridge Visual (Blue, Black, White) */}
-          <div className="lg:col-span-5">
-            <div className="rounded-2xl border border-[#1B2845] bg-[#0B1224]/90 p-6 sm:p-8 shadow-2xl">
-              <div className="flex items-center justify-between text-xs font-mono text-[#5B9BFF] mb-5">
-                <span>HUMAN FACTORS ↔ AI SYSTEMS</span>
-                <span>EU TRUST FRAMEWORK</span>
+        {/* Bottom Institutional Quick-Link Bar (inspired by esdst.eu) */}
+        <div className="relative z-10 border-t border-white/15 bg-[#122242]/88 backdrop-blur-[2px]">
+          <div className="oi-container grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/15">
+            <Link
+              href={localePath(locale, "/human-factors-research")}
+              className="group flex items-start gap-3.5 py-5 md:pr-6 hover:bg-white/5 transition-colors"
+            >
+              <FlaskConical
+                className="h-5 w-5 text-[#94a8d1] shrink-0 mt-0.5 group-hover:text-white transition-colors"
+                aria-hidden="true"
+              />
+              <div>
+                <p className="font-display text-sm font-bold text-white flex items-center gap-1.5">
+                  {locale === "de"
+                    ? "Human Factors & Forschung"
+                    : "Human Factors & Research"}
+                  <ArrowRight className="h-3.5 w-3.5 opacity-70 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
+                </p>
+                <p className="mt-0.5 text-xs text-[#cfd8ea]">
+                  {locale === "de"
+                    ? "Nutzerstudien, Prototypen & EU-Projekte"
+                    : "User studies, prototypes & EU projects"}
+                </p>
               </div>
-              <svg
-                viewBox="0 0 360 210"
-                className="w-full h-auto"
-                role="img"
-                aria-label="Schematic diagram connecting people, human factors research, AI products and organisational engineering"
-              >
-                <rect
-                  x="8"
-                  y="24"
-                  width="112"
-                  height="162"
-                  rx="12"
-                  fill="#050914"
-                  stroke="#5B9BFF"
-                  strokeWidth="1.5"
-                />
-                <text
-                  x="64"
-                  y="62"
-                  textAnchor="middle"
-                  fill="#FFFFFF"
-                  fontSize="12"
-                  fontWeight="700"
-                >
-                  PEOPLE
-                </text>
-                <text
-                  x="64"
-                  y="84"
-                  textAnchor="middle"
-                  fill="#D8E3F8"
-                  fontSize="10"
-                >
-                  Usability &amp; Trust
-                </text>
-                <circle cx="64" cy="132" r="24" fill="#0B5FFF" fillOpacity="0.2" stroke="#0B5FFF" strokeWidth="1.5" />
-                <circle cx="64" cy="126" r="6" fill="#FFFFFF" />
-                <path d="M48 148C48 139 80 139 80 148" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" />
+            </Link>
 
-                <path
-                  d="M120 75H240"
-                  stroke="#0B5FFF"
-                  strokeWidth="2.5"
-                  strokeDasharray="6 4"
-                />
-                <path
-                  d="M120 135H240"
-                  stroke="#5B9BFF"
-                  strokeWidth="2"
-                />
-                <rect
-                  x="146"
-                  y="88"
-                  width="68"
-                  height="34"
-                  rx="8"
-                  fill="#0B5FFF"
-                />
-                <text
-                  x="180"
-                  y="109"
-                  textAnchor="middle"
-                  fill="#FFFFFF"
-                  fontSize="10"
-                  fontWeight="700"
-                >
-                  BRIDGE
-                </text>
+            <Link
+              href={localePath(locale, "/products")}
+              className="group flex items-start gap-3.5 py-5 md:px-6 hover:bg-white/5 transition-colors"
+            >
+              <Layers
+                className="h-5 w-5 text-[#94a8d1] shrink-0 mt-0.5 group-hover:text-white transition-colors"
+                aria-hidden="true"
+              />
+              <div>
+                <p className="font-display text-sm font-bold text-white flex items-center gap-1.5">
+                  {locale === "de" ? "Produkte" : "Products"}
+                  <ArrowRight className="h-3.5 w-3.5 opacity-70 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
+                </p>
+                <p className="mt-0.5 text-xs text-[#cfd8ea]">
+                  {locale === "de"
+                    ? "Bewerbungs-CRM & Dokumentenautomatisierung"
+                    : "Admissions CRM & degree automation"}
+                </p>
+              </div>
+            </Link>
 
-                <rect
-                  x="240"
-                  y="24"
-                  width="112"
-                  height="162"
-                  rx="12"
-                  fill="#FFFFFF"
-                />
-                <text
-                  x="296"
-                  y="62"
-                  textAnchor="middle"
-                  fill="#050914"
-                  fontSize="12"
-                  fontWeight="700"
-                >
-                  SYSTEMS
-                </text>
-                <text
-                  x="296"
-                  y="84"
-                  textAnchor="middle"
-                  fill="#323B4D"
-                  fontSize="10"
-                >
-                  Safe &amp; Explainable AI
-                </text>
-                <rect x="264" y="106" width="64" height="14" rx="4" fill="#050914" />
-                <rect x="264" y="128" width="64" height="14" rx="4" fill="#0B5FFF" />
-                <rect x="264" y="150" width="44" height="14" rx="4" fill="#DCE5F2" />
-              </svg>
-              <p className="mt-4 text-xs text-[#D8E3F8] border-t border-[#1B2845] pt-3">
-                {t(cms.site.positioning, locale)}
-              </p>
-            </div>
+            <Link
+              href={localePath(locale, "/services")}
+              className="group flex items-start gap-3.5 py-5 md:pl-6 hover:bg-white/5 transition-colors"
+            >
+              <Wrench
+                className="h-5 w-5 text-[#94a8d1] shrink-0 mt-0.5 group-hover:text-white transition-colors"
+                aria-hidden="true"
+              />
+              <div>
+                <p className="font-display text-sm font-bold text-white flex items-center gap-1.5">
+                  {locale === "de" ? "Leistungen" : "Services"}
+                  <ArrowRight className="h-3.5 w-3.5 opacity-70 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
+                </p>
+                <p className="mt-0.5 text-xs text-[#cfd8ea]">
+                  {locale === "de"
+                    ? "KI-Beratung, Engineering & Sicherheit"
+                    : "AI advisory, engineering & security"}
+                </p>
+              </div>
+            </Link>
           </div>
         </div>
       </section>
 
       {/* 2. THREE PILLAR CARDS + ESDST SCHOOL TRAINING LINK */}
-      <section className="bg-white py-16 sm:py-20 border-b border-[#DCE5F2]">
+      <section className="bg-white py-16 sm:py-20 border-b border-[#e6e6e6]">
         <div className="oi-container">
           <div className="max-w-2xl mb-10">
-            <p className="text-xs font-semibold uppercase tracking-widest text-[#0B5FFF]">
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#005eab]">
               {dict.home.pillarsEyebrow}
             </p>
-            <h2 className="mt-2 font-display text-2xl sm:text-3xl font-bold text-[#050914]">
+            <h2 className="mt-2 font-display text-2xl sm:text-3xl font-bold text-[#192f59]">
               {dict.home.pillarsHeading}
             </h2>
           </div>
 
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             {/* Pillar 1: Human Factors & Research */}
-            <article className="rounded-2xl border border-[#DCE5F2] bg-[#F4F7FC] p-7 flex flex-col justify-between hover:border-[#0B5FFF] transition-colors">
+            <article className="rounded-sm border border-[#e6e6e6] border-t-4 border-t-[#192f59] bg-[#f3f3f3] p-7 flex flex-col justify-between hover:border-[#005eab] transition-colors">
               <div>
-                <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#050914] text-white mb-5">
-                  <FlaskConical className="h-5 w-5 text-[#5B9BFF]" aria-hidden="true" />
+                <div className="inline-flex h-11 w-11 items-center justify-center rounded-sm bg-[#192f59] text-white mb-5">
+                  <FlaskConical className="h-5 w-5 text-[#94a8d1]" aria-hidden="true" />
                 </div>
-                <h3 className="font-display text-xl font-bold text-[#050914]">
+                <h3 className="font-display text-xl font-bold text-[#192f59]">
                   {locale === "de"
                     ? "Human Factors & Forschung"
                     : "Human Factors & Research"}
                 </h3>
-                <p className="mt-3 text-sm sm:text-base text-[#323B4D] leading-relaxed">
+                <p className="mt-3 text-sm sm:text-base text-[#3e3e3e] leading-relaxed">
                   {locale === "de"
                     ? "Nutzerzentrierte Forschung, Usability und Sicherheit, interaktive Prototypen und EU-Forschungsprojekte."
                     : "User-centred research, usability and safety, prototypes and EU projects."}
                 </p>
               </div>
-              <div className="mt-6 pt-4 border-t border-[#DCE5F2]">
+              <div className="mt-6 pt-4 border-t border-[#e6e6e6]">
                 <Link
                   href={localePath(locale, "/human-factors-research")}
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-[#0745C4] hover:text-[#050914]"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-[#005eab] hover:text-[#192f59]"
                 >
                   {dict.home.learnMore}
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -306,24 +275,24 @@ export default async function HomePage({
             </article>
 
             {/* Pillar 2: Products */}
-            <article className="rounded-2xl border border-[#DCE5F2] bg-[#F4F7FC] p-7 flex flex-col justify-between hover:border-[#0B5FFF] transition-colors">
+            <article className="rounded-sm border border-[#e6e6e6] border-t-4 border-t-[#005eab] bg-[#f3f3f3] p-7 flex flex-col justify-between hover:border-[#005eab] transition-colors">
               <div>
-                <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#0B5FFF] text-white mb-5">
+                <div className="inline-flex h-11 w-11 items-center justify-center rounded-sm bg-[#005eab] text-white mb-5">
                   <Layers className="h-5 w-5" aria-hidden="true" />
                 </div>
-                <h3 className="font-display text-xl font-bold text-[#050914]">
+                <h3 className="font-display text-xl font-bold text-[#192f59]">
                   {locale === "de" ? "Produkte" : "Products"}
                 </h3>
-                <p className="mt-3 text-sm sm:text-base text-[#323B4D] leading-relaxed">
+                <p className="mt-3 text-sm sm:text-base text-[#3e3e3e] leading-relaxed">
                   {locale === "de"
                     ? "Einsatzbereite Software- und KI-Produkte für Wissensarbeit, Lernen, Compliance und Automatisierung."
                     : "Software and AI-based products ready to deploy."}
                 </p>
               </div>
-              <div className="mt-6 pt-4 border-t border-[#DCE5F2]">
+              <div className="mt-6 pt-4 border-t border-[#e6e6e6]">
                 <Link
                   href={localePath(locale, "/products")}
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-[#0745C4] hover:text-[#050914]"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-[#005eab] hover:text-[#192f59]"
                 >
                   {dict.home.learnMore}
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -332,24 +301,24 @@ export default async function HomePage({
             </article>
 
             {/* Pillar 3: Services */}
-            <article className="rounded-2xl border border-[#DCE5F2] bg-[#F4F7FC] p-7 flex flex-col justify-between hover:border-[#0B5FFF] transition-colors">
+            <article className="rounded-sm border border-[#e6e6e6] border-t-4 border-t-[#192f59] bg-[#f3f3f3] p-7 flex flex-col justify-between hover:border-[#005eab] transition-colors">
               <div>
-                <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#050914] text-white mb-5">
-                  <Wrench className="h-5 w-5 text-[#5B9BFF]" aria-hidden="true" />
+                <div className="inline-flex h-11 w-11 items-center justify-center rounded-sm bg-[#192f59] text-white mb-5">
+                  <Wrench className="h-5 w-5 text-[#94a8d1]" aria-hidden="true" />
                 </div>
-                <h3 className="font-display text-xl font-bold text-[#050914]">
+                <h3 className="font-display text-xl font-bold text-[#192f59]">
                   {locale === "de" ? "Leistungen" : "Services"}
                 </h3>
-                <p className="mt-3 text-sm sm:text-base text-[#323B4D] leading-relaxed">
+                <p className="mt-3 text-sm sm:text-base text-[#3e3e3e] leading-relaxed">
                   {locale === "de"
                     ? "Strategische KI-Beratung, individuelles Software-Engineering, Cybersicherheit und Integration."
                     : "Consulting, engineering and implementation."}
                 </p>
               </div>
-              <div className="mt-6 pt-4 border-t border-[#DCE5F2]">
+              <div className="mt-6 pt-4 border-t border-[#e6e6e6]">
                 <Link
                   href={localePath(locale, "/services")}
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-[#0745C4] hover:text-[#050914]"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-[#005eab] hover:text-[#192f59]"
                 >
                   {dict.home.learnMore}
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -359,15 +328,15 @@ export default async function HomePage({
           </div>
 
           {/* Small Fourth Link: Training by ESDST School -> esdst.eu */}
-          <div className="mt-6 rounded-xl border border-[#0B5FFF]/25 bg-[#EBF2FF] px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div className="mt-6 rounded-sm border border-[#cfd6e0] border-l-4 border-l-[#005eab] bg-[#eef3f8] px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div className="flex items-start sm:items-center gap-3">
               <GraduationCap
-                className="h-5 w-5 text-[#0745C4] shrink-0 mt-0.5 sm:mt-0"
+                className="h-5 w-5 text-[#005eab] shrink-0 mt-0.5 sm:mt-0"
                 aria-hidden="true"
               />
-              <p className="text-sm text-[#050914]">
+              <p className="text-sm text-[#161616]">
                 <span className="font-bold">{dict.home.trainingCardTitle}:</span>{" "}
-                <span className="text-[#2C3649]">
+                <span className="text-[#3e3e3e]">
                   {t(cms.site.esdstTrainingLine, locale)}
                 </span>
               </p>
@@ -376,7 +345,7 @@ export default async function HomePage({
               href={cms.site.esdstSchoolUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="shrink-0 inline-flex items-center gap-1.5 rounded-lg bg-[#050914] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0B5FFF] transition-colors"
+              className="shrink-0 inline-flex items-center gap-1.5 rounded-sm bg-[#192f59] px-4 py-2 text-xs font-semibold text-white hover:bg-[#005eab] transition-colors"
             >
               esdst.eu
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -386,20 +355,20 @@ export default async function HomePage({
       </section>
 
       {/* 3. EXPERTISE AREAS */}
-      <section className="bg-[#F4F7FC] py-16 sm:py-20 border-b border-[#DCE5F2]">
+      <section className="bg-[#f3f3f3] py-16 sm:py-20 border-b border-[#e6e6e6]">
         <div className="oi-container">
           <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-widest text-[#0B5FFF]">
+              <p className="text-xs font-semibold uppercase tracking-widest text-[#005eab]">
                 {dict.home.expertiseEyebrow}
               </p>
-              <h2 className="mt-2 font-display text-2xl sm:text-3xl font-bold text-[#050914]">
+              <h2 className="mt-2 font-display text-2xl sm:text-3xl font-bold text-[#192f59]">
                 {dict.home.expertiseHeading}
               </h2>
             </div>
             <Link
               href={localePath(locale, "/expertise")}
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[#0745C4] hover:text-[#050914]"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-[#005eab] hover:text-[#192f59]"
             >
               {dict.home.viewAllExpertise}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -413,22 +382,22 @@ export default async function HomePage({
                 <Link
                   key={area.href}
                   href={localePath(locale, area.href)}
-                  className="group rounded-xl border border-[#DCE5F2] bg-white p-6 hover:border-[#0B5FFF] transition-colors"
+                  className="group rounded-sm border border-[#e6e6e6] bg-white p-6 hover:border-[#005eab] transition-colors"
                 >
                   <div className="flex items-center justify-between">
                     <Icon
-                      className="h-5 w-5 text-[#0B5FFF]"
+                      className="h-5 w-5 text-[#005eab]"
                       aria-hidden="true"
                     />
                     <ArrowRight
-                      className="h-4 w-4 text-[#4E5B73] group-hover:text-[#0B5FFF] transition-colors"
+                      className="h-4 w-4 text-[#5e5e5e] group-hover:text-[#005eab] transition-colors"
                       aria-hidden="true"
                     />
                   </div>
-                  <h3 className="mt-4 font-display text-lg font-bold text-[#050914]">
+                  <h3 className="mt-4 font-display text-lg font-bold text-[#192f59]">
                     {area.label}
                   </h3>
-                  <p className="mt-2 text-sm text-[#323B4D] leading-relaxed">
+                  <p className="mt-2 text-sm text-[#3e3e3e] leading-relaxed">
                     {area.desc}
                   </p>
                 </Link>
@@ -439,20 +408,20 @@ export default async function HomePage({
       </section>
 
       {/* 4. INDUSTRIES */}
-      <section className="bg-white py-16 sm:py-20 border-b border-[#DCE5F2]">
+      <section className="bg-white py-16 sm:py-20 border-b border-[#e6e6e6]">
         <div className="oi-container">
           <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-widest text-[#0B5FFF]">
+              <p className="text-xs font-semibold uppercase tracking-widest text-[#005eab]">
                 {dict.home.industriesEyebrow}
               </p>
-              <h2 className="mt-2 font-display text-2xl sm:text-3xl font-bold text-[#050914]">
+              <h2 className="mt-2 font-display text-2xl sm:text-3xl font-bold text-[#192f59]">
                 {dict.home.industriesHeading}
               </h2>
             </div>
             <Link
               href={localePath(locale, "/industries")}
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[#0745C4] hover:text-[#050914]"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-[#005eab] hover:text-[#192f59]"
             >
               {dict.home.viewIndustries}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -464,21 +433,21 @@ export default async function HomePage({
               <Link
                 key={ind.slug}
                 href={localePath(locale, `/industries/${ind.slug}`)}
-                className="group rounded-xl border border-[#DCE5F2] bg-[#F4F7FC] p-5 hover:bg-[#050914] hover:border-[#050914] transition-colors"
+                className="group rounded-sm border border-[#e6e6e6] bg-[#f3f3f3] p-5 hover:bg-[#192f59] hover:border-[#192f59] transition-colors"
               >
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs font-bold text-[#0B5FFF] group-hover:text-[#5B9BFF]">
+                  <span className="font-mono text-xs font-bold text-[#005eab] group-hover:text-[#94a8d1]">
                     0{index + 1}
                   </span>
                   <Building2
-                    className="h-4 w-4 text-[#4E5B73] group-hover:text-[#5B9BFF]"
+                    className="h-4 w-4 text-[#5e5e5e] group-hover:text-[#94a8d1]"
                     aria-hidden="true"
                   />
                 </div>
-                <h3 className="mt-3 font-display text-base font-bold text-[#050914] group-hover:text-white">
+                <h3 className="mt-3 font-display text-base font-bold text-[#192f59] group-hover:text-white">
                   {t(ind.title, locale)}
                 </h3>
-                <p className="mt-1.5 text-xs sm:text-sm text-[#323B4D] group-hover:text-[#D8E3F8]">
+                <p className="mt-1.5 text-xs sm:text-sm text-[#3e3e3e] group-hover:text-[#e4eaf4]">
                   {t(ind.shortNeeds, locale)}
                 </p>
               </Link>
@@ -488,10 +457,10 @@ export default async function HomePage({
       </section>
 
       {/* 5. WHY OMNIINTELLI */}
-      <section className="bg-[#050914] text-white py-16 sm:py-20 border-b border-[#1B2845]">
+      <section className="bg-[#192f59] text-white py-16 sm:py-20 border-b border-[#2b3d63]">
         <div className="oi-container">
           <div className="max-w-2xl mb-10">
-            <p className="text-xs font-semibold uppercase tracking-widest text-[#5B9BFF]">
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#94a8d1]">
               {dict.home.whyEyebrow}
             </p>
             <h2 className="mt-2 font-display text-2xl sm:text-3xl font-bold text-white">
@@ -503,22 +472,22 @@ export default async function HomePage({
             {cms.site.whyOmniStats.map((point) => (
               <div
                 key={point.id}
-                className="rounded-xl border border-[#1B2845] bg-[#0B1224] p-6 flex flex-col justify-between"
+                className="rounded-sm border border-[#2b3d63] bg-[#1a2742] p-6 flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
                     <CheckCircle2
-                      className="h-5 w-5 text-[#5B9BFF]"
+                      className="h-5 w-5 text-[#94a8d1]"
                       aria-hidden="true"
                     />
-                    <span className="rounded bg-[#141E36] px-2 py-0.5 font-mono text-[11px] font-semibold text-[#5B9BFF]">
+                    <span className="rounded-sm bg-[#2b3d63] px-2 py-0.5 font-mono text-[11px] font-semibold text-[#e4eaf4]">
                       {point.figurePlaceholder}
                     </span>
                   </div>
                   <h3 className="font-display text-lg font-bold text-white">
                     {t(point.label, locale)}
                   </h3>
-                  <p className="mt-2 text-sm text-[#D8E3F8] leading-relaxed">
+                  <p className="mt-2 text-sm text-[#e4eaf4] leading-relaxed">
                     {t(point.detail, locale)}
                   </p>
                 </div>
@@ -531,21 +500,21 @@ export default async function HomePage({
       {/* 6. FEATURED WORK */}
       <section
         id="featured-work"
-        className="bg-white py-16 sm:py-20 border-b border-[#DCE5F2]"
+        className="bg-white py-16 sm:py-20 border-b border-[#e6e6e6]"
       >
         <div className="oi-container">
           <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-widest text-[#0B5FFF]">
+              <p className="text-xs font-semibold uppercase tracking-widest text-[#005eab]">
                 {dict.home.featuredEyebrow}
               </p>
-              <h2 className="mt-2 font-display text-2xl sm:text-3xl font-bold text-[#050914]">
+              <h2 className="mt-2 font-display text-2xl sm:text-3xl font-bold text-[#192f59]">
                 {dict.home.featuredHeading}
               </h2>
             </div>
             <Link
               href={localePath(locale, `/insights/${featuredCase.slug}`)}
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[#0745C4] hover:text-[#050914]"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-[#005eab] hover:text-[#192f59]"
             >
               {dict.home.readCase}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -554,25 +523,25 @@ export default async function HomePage({
 
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
             {/* Card 1: Research or EU Project */}
-            <article className="rounded-2xl border border-[#DCE5F2] bg-[#F4F7FC] p-6 flex flex-col justify-between">
+            <article className="rounded-sm border border-[#e6e6e6] bg-[#f3f3f3] p-6 flex flex-col justify-between">
               <div>
-                <span className="inline-block rounded bg-[#050914] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-white">
+                <span className="inline-block rounded-sm bg-[#192f59] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-white">
                   {locale === "de" ? "EU-Forschungsprojekt" : "EU Research Project"}
                 </span>
-                <h3 className="mt-4 font-display text-lg font-bold text-[#050914]">
+                <h3 className="mt-4 font-display text-lg font-bold text-[#192f59]">
                   {t(featuredEuProject.title, locale)}
                 </h3>
-                <p className="mt-2 text-sm text-[#323B4D] leading-relaxed">
+                <p className="mt-2 text-sm text-[#3e3e3e] leading-relaxed">
                   {t(featuredEuProject.summary, locale)}
                 </p>
               </div>
-              <div className="mt-5 pt-4 border-t border-[#DCE5F2] flex items-center justify-between">
-                <span className="text-xs font-medium text-[#0745C4]">
+              <div className="mt-5 pt-4 border-t border-[#e6e6e6] flex items-center justify-between gap-2">
+                <span className="text-xs font-medium text-[#005eab]">
                   {featuredEuProject.euGrantPlaceholder}
                 </span>
                 <Link
                   href={localePath(locale, `/insights/${featuredEuProject.slug}`)}
-                  className="inline-flex items-center gap-1 text-sm font-semibold text-[#050914] hover:text-[#0B5FFF]"
+                  className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-[#192f59] hover:text-[#005eab]"
                 >
                   {dict.home.readCase}
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -581,26 +550,26 @@ export default async function HomePage({
             </article>
 
             {/* Card 2: Product */}
-            <article className="rounded-2xl border border-[#DCE5F2] bg-[#F4F7FC] p-6 flex flex-col justify-between">
+            <article className="rounded-sm border border-[#e6e6e6] bg-[#f3f3f3] p-6 flex flex-col justify-between">
               <div>
-                <span className="inline-block rounded bg-[#0B5FFF] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-white">
+                <span className="inline-block rounded-sm bg-[#005eab] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-white">
                   {locale === "de" ? "Produkt" : "Product"} ·{" "}
                   {t(featuredProduct.category, locale)}
                 </span>
-                <h3 className="mt-4 font-display text-lg font-bold text-[#050914]">
+                <h3 className="mt-4 font-display text-lg font-bold text-[#192f59]">
                   {t(featuredProduct.name, locale)}
                 </h3>
-                <p className="mt-2 text-sm text-[#323B4D] leading-relaxed">
+                <p className="mt-2 text-sm text-[#3e3e3e] leading-relaxed">
                   {t(featuredProduct.tagline, locale)}
                 </p>
               </div>
-              <div className="mt-5 pt-4 border-t border-[#DCE5F2] flex items-center justify-between">
-                <span className="text-xs text-[#4E5B73]">
+              <div className="mt-5 pt-4 border-t border-[#e6e6e6] flex items-center justify-between gap-2">
+                <span className="text-xs text-[#5e5e5e]">
                   {t(featuredProduct.placeholderBadge, locale)}
                 </span>
                 <Link
                   href={localePath(locale, `/products/${featuredProduct.slug}`)}
-                  className="inline-flex items-center gap-1 text-sm font-semibold text-[#050914] hover:text-[#0B5FFF]"
+                  className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-[#192f59] hover:text-[#005eab]"
                 >
                   {dict.home.learnMore}
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -609,25 +578,25 @@ export default async function HomePage({
             </article>
 
             {/* Card 3: Client Case Study */}
-            <article className="rounded-2xl border border-[#DCE5F2] bg-[#F4F7FC] p-6 flex flex-col justify-between">
+            <article className="rounded-sm border border-[#e6e6e6] bg-[#f3f3f3] p-6 flex flex-col justify-between">
               <div>
-                <span className="inline-block rounded border border-[#050914] bg-white px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#050914]">
+                <span className="inline-block rounded-sm border border-[#192f59] bg-white px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#192f59]">
                   {locale === "de" ? "Kunden-Fallstudie" : "Client Case Study"}
                 </span>
-                <h3 className="mt-4 font-display text-lg font-bold text-[#050914]">
+                <h3 className="mt-4 font-display text-lg font-bold text-[#192f59]">
                   {t(featuredCase.title, locale)}
                 </h3>
-                <p className="mt-2 text-sm text-[#323B4D] leading-relaxed">
+                <p className="mt-2 text-sm text-[#3e3e3e] leading-relaxed">
                   {t(featuredCase.summary, locale)}
                 </p>
               </div>
-              <div className="mt-5 pt-4 border-t border-[#DCE5F2] flex items-center justify-between">
-                <span className="text-xs text-[#4E5B73]">
+              <div className="mt-5 pt-4 border-t border-[#e6e6e6] flex items-center justify-between gap-2">
+                <span className="text-xs text-[#5e5e5e]">
                   {featuredCase.publishedPlaceholder}
                 </span>
                 <Link
                   href={localePath(locale, `/insights/${featuredCase.slug}`)}
-                  className="inline-flex items-center gap-1 text-sm font-semibold text-[#050914] hover:text-[#0B5FFF]"
+                  className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-[#192f59] hover:text-[#005eab]"
                 >
                   {dict.home.readCase}
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -647,20 +616,20 @@ export default async function HomePage({
       </section>
 
       {/* 7. LATEST INSIGHTS */}
-      <section className="bg-[#F4F7FC] py-16 sm:py-20">
+      <section className="bg-[#f3f3f3] py-16 sm:py-20">
         <div className="oi-container">
           <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-widest text-[#0B5FFF]">
+              <p className="text-xs font-semibold uppercase tracking-widest text-[#005eab]">
                 {dict.home.insightsEyebrow}
               </p>
-              <h2 className="mt-2 font-display text-2xl sm:text-3xl font-bold text-[#050914]">
+              <h2 className="mt-2 font-display text-2xl sm:text-3xl font-bold text-[#192f59]">
                 {dict.home.insightsHeading}
               </h2>
             </div>
             <Link
               href={localePath(locale, "/human-factors-research/reports")}
-              className="inline-flex items-center gap-2 rounded-lg bg-[#0B5FFF] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0745C4] transition-colors"
+              className="inline-flex items-center gap-2 rounded-sm bg-[#005eab] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#004b8a] transition-colors"
             >
               <FileText className="h-4 w-4" aria-hidden="true" />
               {dict.home.downloadReport}
@@ -669,22 +638,22 @@ export default async function HomePage({
 
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
             {/* Industry Report */}
-            <article className="rounded-2xl border-2 border-[#0B5FFF] bg-white p-6 flex flex-col justify-between">
+            <article className="rounded-sm border border-[#005eab] border-t-4 border-t-[#005eab] bg-white p-6 flex flex-col justify-between">
               <div>
-                <span className="inline-block rounded bg-[#EBF2FF] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#0745C4]">
+                <span className="inline-block rounded-sm bg-[#eef3f8] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#005eab]">
                   {locale === "de" ? "Branchenbericht" : "Industry Report"}
                 </span>
-                <h3 className="mt-4 font-display text-lg font-bold text-[#050914]">
+                <h3 className="mt-4 font-display text-lg font-bold text-[#192f59]">
                   {t(latestReport.title, locale)}
                 </h3>
-                <p className="mt-2 text-sm text-[#323B4D] leading-relaxed">
+                <p className="mt-2 text-sm text-[#3e3e3e] leading-relaxed">
                   {t(latestReport.summary, locale)}
                 </p>
               </div>
-              <div className="mt-5 pt-4 border-t border-[#DCE5F2]">
+              <div className="mt-5 pt-4 border-t border-[#e6e6e6]">
                 <Link
                   href={localePath(locale, "/human-factors-research/reports")}
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0745C4] hover:text-[#050914]"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#005eab] hover:text-[#192f59]"
                 >
                   {dict.home.downloadReport}
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -696,27 +665,27 @@ export default async function HomePage({
             {latestArticles.map((article) => (
               <article
                 key={article.slug}
-                className="rounded-2xl border border-[#DCE5F2] bg-white p-6 flex flex-col justify-between"
+                className="rounded-sm border border-[#e6e6e6] bg-white p-6 flex flex-col justify-between"
               >
                 <div>
-                  <span className="inline-block rounded bg-[#F4F7FC] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#323B4D]">
+                  <span className="inline-block rounded-sm bg-[#f3f3f3] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#3e3e3e]">
                     {locale === "de" ? "Fachartikel" : "Expert Article"} ·{" "}
                     {t(article.topic, locale)}
                   </span>
-                  <h3 className="mt-4 font-display text-lg font-bold text-[#050914]">
+                  <h3 className="mt-4 font-display text-lg font-bold text-[#192f59]">
                     {t(article.title, locale)}
                   </h3>
-                  <p className="mt-2 text-sm text-[#323B4D] leading-relaxed">
+                  <p className="mt-2 text-sm text-[#3e3e3e] leading-relaxed">
                     {t(article.summary, locale)}
                   </p>
                 </div>
-                <div className="mt-5 pt-4 border-t border-[#DCE5F2] flex items-center justify-between">
-                  <span className="text-xs text-[#4E5B73]">
+                <div className="mt-5 pt-4 border-t border-[#e6e6e6] flex items-center justify-between">
+                  <span className="text-xs text-[#5e5e5e]">
                     {article.authorPlaceholder}
                   </span>
                   <Link
                     href={localePath(locale, `/insights/${article.slug}`)}
-                    className="inline-flex items-center gap-1 text-sm font-semibold text-[#050914] hover:text-[#0B5FFF]"
+                    className="inline-flex items-center gap-1 text-sm font-semibold text-[#192f59] hover:text-[#005eab]"
                   >
                     {dict.home.learnMore}
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />

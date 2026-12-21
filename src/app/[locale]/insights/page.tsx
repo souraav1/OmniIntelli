@@ -51,6 +51,7 @@ export default async function InsightsPage({
             ? "Filtern Sie unsere Publikationen nach Themengebiet oder Branche."
             : "Filter publications by research topic and sector."
         }
+        imageUrl="/images/research-lab.jpg"
       />
 
       <section className="bg-white py-16">

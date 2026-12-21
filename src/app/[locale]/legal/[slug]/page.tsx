@@ -63,12 +63,12 @@ export default async function LegalPage({
 
       <section className="bg-white py-16">
         <div className="oi-container max-w-4xl space-y-8">
-          <div className="rounded-xl border border-[#0B5FFF]/40 bg-[#EBF2FF] p-5 flex items-start gap-3">
+          <div className="rounded-sm border border-[#005eab]/40 bg-[#eef3f8] p-5 flex items-start gap-3">
             <Scale
-              className="h-5 w-5 text-[#0745C4] shrink-0 mt-0.5"
+              className="h-5 w-5 text-[#004b8a] shrink-0 mt-0.5"
               aria-hidden="true"
             />
-            <p className="text-sm font-medium text-[#050914]">
+            <p className="text-sm font-medium text-[#192f59]">
               {t(page.reviewNotice, locale)}
             </p>
           </div>
@@ -79,12 +79,12 @@ export default async function LegalPage({
             {page.sections.map((section, idx) => (
               <section
                 key={idx}
-                className="rounded-xl border border-[#DCE5F2] bg-[#F4F7FC] p-6 space-y-3"
+                className="rounded-sm border border-[#e6e6e6] bg-[#f3f3f3] p-6 space-y-3"
               >
-                <h2 className="font-display text-xl font-bold text-[#050914]">
+                <h2 className="font-display text-xl font-bold text-[#192f59]">
                   {t(section.heading, locale)}
                 </h2>
-                <div className="space-y-2.5 text-sm sm:text-base text-[#2C3649] leading-relaxed">
+                <div className="space-y-2.5 text-sm sm:text-base text-[#3e3e3e] leading-relaxed">
                   {tList(section.paragraphs, locale).map((p, pIdx) => (
                     <p key={pIdx}>{p}</p>
                   ))}

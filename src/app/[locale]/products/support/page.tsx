@@ -47,14 +47,15 @@ export default async function ProductSupportPage({
             : "Product Support & Client Area"
         }
         description={t(cms.site.replyTimeSupport, locale)}
+        imageUrl="/images/products-workspace.jpg"
       />
 
-      <section className="bg-[#F4F7FC] py-16">
+      <section className="bg-[#f3f3f3] py-16">
         <div className="oi-container max-w-4xl">
-          <div className="rounded-2xl border border-[#DCE5F2] bg-white p-6 sm:p-8 shadow-sm">
+          <div className="rounded border border-[#e6e6e6] bg-white p-6 sm:p-8 shadow-sm">
             <Suspense
               fallback={
-                <div className="py-12 text-center text-sm text-[#4E5B73]">
+                <div className="py-12 text-center text-sm text-[#5e5e5e]">
                   Loading support form...
                 </div>
               }

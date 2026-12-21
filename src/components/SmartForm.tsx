@@ -188,32 +188,32 @@ export function SmartForm({
     return (
       <div
         role="status"
-        className="rounded-xl border border-[#0B5FFF]/30 bg-[#F4F7FC] p-6 sm:p-8 text-[#050914]"
+        className="rounded-sm border border-[#005eab]/30 bg-[#f3f3f3] p-6 sm:p-8 text-[#192f59]"
       >
         <div className="flex items-start gap-3">
-          <CheckCircle2 className="h-6 w-6 text-[#0B5FFF] shrink-0 mt-0.5" />
+          <CheckCircle2 className="h-6 w-6 text-[#005eab] shrink-0 mt-0.5" />
           <div className="space-y-3">
-            <h3 className="text-xl font-semibold text-[#050914]">
+            <h3 className="text-xl font-semibold text-[#192f59]">
               {dict.forms.successTitle}
             </h3>
-            <p className="text-sm sm:text-base text-[#2C3649]">
+            <p className="text-sm sm:text-base text-[#3e3e3e]">
               {replyPromise}
             </p>
-            <div className="grid gap-2 rounded-lg border border-[#DCE5F2] bg-white p-4 text-xs sm:text-sm text-[#323B4D]">
+            <div className="grid gap-2 rounded-sm border border-[#e6e6e6] bg-white p-4 text-xs sm:text-sm text-[#3e3e3e]">
               <div>
-                <span className="font-semibold text-[#050914]">
+                <span className="font-semibold text-[#192f59]">
                   {dict.forms.referenceId}:
                 </span>{" "}
                 <span className="font-mono">{success.id}</span>
               </div>
               <div>
-                <span className="font-semibold text-[#050914]">
+                <span className="font-semibold text-[#192f59]">
                   {dict.forms.routedTo}:
                 </span>{" "}
                 {success.department} ({success.inboxEmail})
               </div>
               {success.isHrIsolated && (
-                <div className="text-[#0745C4] font-medium">
+                <div className="text-[#004b8a] font-medium">
                   {dict.forms.privacyNoteHr}
                 </div>
               )}
@@ -226,7 +226,7 @@ export function SmartForm({
                   download={`${reportName
                     .toLowerCase()
                     .replace(/[^a-z0-9]+/g, "-")}-placeholder.txt`}
-                  className="inline-flex items-center gap-2 rounded-lg bg-[#0B5FFF] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0745C4] transition-colors"
+                  className="inline-flex items-center gap-2 rounded-sm bg-[#005eab] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#004b8a] transition-colors"
                 >
                   <FileDown className="h-4 w-4" />
                   {locale === "de"
@@ -239,7 +239,7 @@ export function SmartForm({
             <button
               type="button"
               onClick={resetForm}
-              className="mt-2 inline-flex items-center text-sm font-semibold text-[#0745C4] underline underline-offset-4 hover:text-[#050914]"
+              className="mt-2 inline-flex items-center text-sm font-semibold text-[#004b8a] underline underline-offset-4 hover:text-[#192f59]"
             >
               {dict.forms.sendAnother}
             </button>
@@ -251,19 +251,19 @@ export function SmartForm({
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5" noValidate>
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DCE5F2] pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e6e6e6] pb-3">
         <div>
-          <span className="inline-block text-[11px] font-semibold uppercase tracking-wider text-[#0745C4]">
+          <span className="inline-block text-[11px] font-semibold uppercase tracking-wider text-[#004b8a]">
             Form #{def.formNumber} · {def.department}
           </span>
-          <h3 className="text-xl font-bold text-[#050914] mt-0.5">
+          <h3 className="text-xl font-bold text-[#192f59] mt-0.5">
             {t(def.title, locale)}
           </h3>
-          <p className="text-sm text-[#323B4D] mt-1">
+          <p className="text-sm text-[#3e3e3e] mt-1">
             {t(def.subtitle, locale)}
           </p>
         </div>
-        <span className="text-xs text-[#4E5B73]">{dict.forms.requiredNote}</span>
+        <span className="text-xs text-[#5e5e5e]">{dict.forms.requiredNote}</span>
       </div>
 
       {/* Honeypot trap */}
@@ -282,9 +282,9 @@ export function SmartForm({
       {errorMsg && (
         <div
           role="alert"
-          className="flex items-start gap-2.5 rounded-lg border border-[#050914] bg-[#050914] px-4 py-3 text-sm text-white"
+          className="flex items-start gap-2.5 rounded-sm border border-[#192f59] bg-[#192f59] px-4 py-3 text-sm text-white"
         >
-          <AlertCircle className="h-4 w-4 text-[#5B9BFF] shrink-0 mt-0.5" />
+          <AlertCircle className="h-4 w-4 text-[#94a8d1] shrink-0 mt-0.5" />
           <span>{errorMsg}</span>
         </div>
       )}
@@ -296,9 +296,9 @@ export function SmartForm({
         <div>
           <label
             htmlFor={`${uid}-firstName`}
-            className="block text-sm font-medium text-[#050914] mb-1.5"
+            className="block text-sm font-medium text-[#192f59] mb-1.5"
           >
-            {dict.forms.firstName} <span className="text-[#0B5FFF]">*</span>
+            {dict.forms.firstName} <span className="text-[#005eab]">*</span>
           </label>
           <input
             id={`${uid}-firstName`}
@@ -306,16 +306,16 @@ export function SmartForm({
             type="text"
             value={firstName}
             onChange={(e) => setFirstName(e.target.value)}
-            className="w-full rounded-lg border border-[#B8C8E3] bg-white px-3.5 py-2.5 text-sm text-[#050914] placeholder:text-[#4E5B73]/70 focus:border-[#0B5FFF]"
+            className="w-full rounded-sm border border-[#cfd6e0] bg-white px-3.5 py-2.5 text-sm text-[#192f59] placeholder:text-[#5e5e5e]/70 focus:border-[#005eab]"
           />
         </div>
 
         <div>
           <label
             htmlFor={`${uid}-lastName`}
-            className="block text-sm font-medium text-[#050914] mb-1.5"
+            className="block text-sm font-medium text-[#192f59] mb-1.5"
           >
-            {dict.forms.lastName} <span className="text-[#0B5FFF]">*</span>
+            {dict.forms.lastName} <span className="text-[#005eab]">*</span>
           </label>
           <input
             id={`${uid}-lastName`}
@@ -323,16 +323,16 @@ export function SmartForm({
             type="text"
             value={lastName}
             onChange={(e) => setLastName(e.target.value)}
-            className="w-full rounded-lg border border-[#B8C8E3] bg-white px-3.5 py-2.5 text-sm text-[#050914] focus:border-[#0B5FFF]"
+            className="w-full rounded-sm border border-[#cfd6e0] bg-white px-3.5 py-2.5 text-sm text-[#192f59] focus:border-[#005eab]"
           />
         </div>
 
         <div>
           <label
             htmlFor={`${uid}-email`}
-            className="block text-sm font-medium text-[#050914] mb-1.5"
+            className="block text-sm font-medium text-[#192f59] mb-1.5"
           >
-            {dict.forms.email} <span className="text-[#0B5FFF]">*</span>
+            {dict.forms.email} <span className="text-[#005eab]">*</span>
           </label>
           <input
             id={`${uid}-email`}
@@ -340,14 +340,14 @@ export function SmartForm({
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full rounded-lg border border-[#B8C8E3] bg-white px-3.5 py-2.5 text-sm text-[#050914] focus:border-[#0B5FFF]"
+            className="w-full rounded-sm border border-[#cfd6e0] bg-white px-3.5 py-2.5 text-sm text-[#192f59] focus:border-[#005eab]"
           />
         </div>
 
         <div>
           <label
             htmlFor={`${uid}-phone`}
-            className="block text-sm font-medium text-[#050914] mb-1.5"
+            className="block text-sm font-medium text-[#192f59] mb-1.5"
           >
             {dict.forms.phone}
           </label>
@@ -356,14 +356,14 @@ export function SmartForm({
             type="tel"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
-            className="w-full rounded-lg border border-[#B8C8E3] bg-white px-3.5 py-2.5 text-sm text-[#050914] focus:border-[#0B5FFF]"
+            className="w-full rounded-sm border border-[#cfd6e0] bg-white px-3.5 py-2.5 text-sm text-[#192f59] focus:border-[#005eab]"
           />
         </div>
 
         <div>
           <label
             htmlFor={`${uid}-org`}
-            className="block text-sm font-medium text-[#050914] mb-1.5"
+            className="block text-sm font-medium text-[#192f59] mb-1.5"
           >
             {dict.forms.organisation}
           </label>
@@ -372,23 +372,23 @@ export function SmartForm({
             type="text"
             value={organisation}
             onChange={(e) => setOrganisation(e.target.value)}
-            className="w-full rounded-lg border border-[#B8C8E3] bg-white px-3.5 py-2.5 text-sm text-[#050914] focus:border-[#0B5FFF]"
+            className="w-full rounded-sm border border-[#cfd6e0] bg-white px-3.5 py-2.5 text-sm text-[#192f59] focus:border-[#005eab]"
           />
         </div>
 
         <div>
           <label
             htmlFor={`${uid}-country`}
-            className="block text-sm font-medium text-[#050914] mb-1.5"
+            className="block text-sm font-medium text-[#192f59] mb-1.5"
           >
-            {dict.forms.country} <span className="text-[#0B5FFF]">*</span>
+            {dict.forms.country} <span className="text-[#005eab]">*</span>
           </label>
           <select
             id={`${uid}-country`}
             required
             value={country}
             onChange={(e) => setCountry(e.target.value)}
-            className="w-full rounded-lg border border-[#B8C8E3] bg-white px-3.5 py-2.5 text-sm text-[#050914] focus:border-[#0B5FFF]"
+            className="w-full rounded-sm border border-[#cfd6e0] bg-white px-3.5 py-2.5 text-sm text-[#192f59] focus:border-[#005eab]"
           >
             {COUNTRIES.map((c) => (
               <option key={c} value={c}>
@@ -416,11 +416,11 @@ export function SmartForm({
             return (
               <fieldset
                 key={field.name}
-                className="sm:col-span-2 rounded-lg border border-[#DCE5F2] bg-[#F4F7FC] p-4"
+                className="sm:col-span-2 rounded-sm border border-[#e6e6e6] bg-[#f3f3f3] p-4"
               >
-                <legend className="px-1 text-sm font-semibold text-[#050914]">
+                <legend className="px-1 text-sm font-semibold text-[#192f59]">
                   {t(field.label, locale)}{" "}
-                  {field.required && <span className="text-[#0B5FFF]">*</span>}
+                  {field.required && <span className="text-[#005eab]">*</span>}
                 </legend>
                 <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
                   {resolvedOptions?.map((opt) => {
@@ -430,8 +430,8 @@ export function SmartForm({
                         key={opt.value}
                         className={`flex items-center gap-2.5 rounded-md border px-3 py-2 text-sm cursor-pointer transition-colors ${
                           checked
-                            ? "border-[#0B5FFF] bg-white text-[#050914] font-medium"
-                            : "border-[#DCE5F2] bg-white/80 text-[#323B4D] hover:border-[#0B5FFF]/50"
+                            ? "border-[#005eab] bg-white text-[#192f59] font-medium"
+                            : "border-[#e6e6e6] bg-white/80 text-[#3e3e3e] hover:border-[#005eab]/50"
                         }`}
                       >
                         <input
@@ -440,7 +440,7 @@ export function SmartForm({
                           onChange={() =>
                             handleMultiToggle(field.name, opt.value)
                           }
-                          className="h-4 w-4 accent-[#0B5FFF]"
+                          className="h-4 w-4 accent-[#005eab]"
                         />
                         <span>{t(opt.label, locale)}</span>
                       </label>
@@ -455,15 +455,15 @@ export function SmartForm({
             const val = String(extras[field.name] ?? "");
             return (
               <fieldset key={field.name} className="space-y-1.5">
-                <legend className="text-sm font-medium text-[#050914]">
+                <legend className="text-sm font-medium text-[#192f59]">
                   {t(field.label, locale)}{" "}
-                  {field.required && <span className="text-[#0B5FFF]">*</span>}
+                  {field.required && <span className="text-[#005eab]">*</span>}
                 </legend>
                 <div className="flex gap-4 pt-1">
                   {resolvedOptions?.map((opt) => (
                     <label
                       key={opt.value}
-                      className="inline-flex items-center gap-2 text-sm text-[#050914] cursor-pointer"
+                      className="inline-flex items-center gap-2 text-sm text-[#192f59] cursor-pointer"
                     >
                       <input
                         type="radio"
@@ -476,7 +476,7 @@ export function SmartForm({
                             [field.name]: e.target.value,
                           }))
                         }
-                        className="h-4 w-4 accent-[#0B5FFF]"
+                        className="h-4 w-4 accent-[#005eab]"
                       />
                       <span>{t(opt.label, locale)}</span>
                     </label>
@@ -491,10 +491,10 @@ export function SmartForm({
               <div key={field.name} className="sm:col-span-2">
                 <label
                   htmlFor={fieldId}
-                  className="block text-sm font-medium text-[#050914] mb-1.5"
+                  className="block text-sm font-medium text-[#192f59] mb-1.5"
                 >
                   {t(field.label, locale)}{" "}
-                  {field.required && <span className="text-[#0B5FFF]">*</span>}
+                  {field.required && <span className="text-[#005eab]">*</span>}
                 </label>
                 <textarea
                   id={fieldId}
@@ -510,7 +510,7 @@ export function SmartForm({
                       [field.name]: e.target.value,
                     }))
                   }
-                  className="w-full rounded-lg border border-[#B8C8E3] bg-white px-3.5 py-2.5 text-sm text-[#050914] focus:border-[#0B5FFF]"
+                  className="w-full rounded-sm border border-[#cfd6e0] bg-white px-3.5 py-2.5 text-sm text-[#192f59] focus:border-[#005eab]"
                 />
               </div>
             );
@@ -521,10 +521,10 @@ export function SmartForm({
               <div key={field.name}>
                 <label
                   htmlFor={fieldId}
-                  className="block text-sm font-medium text-[#050914] mb-1.5"
+                  className="block text-sm font-medium text-[#192f59] mb-1.5"
                 >
                   {t(field.label, locale)}{" "}
-                  {field.required && <span className="text-[#0B5FFF]">*</span>}
+                  {field.required && <span className="text-[#005eab]">*</span>}
                 </label>
                 <select
                   id={fieldId}
@@ -536,7 +536,7 @@ export function SmartForm({
                       [field.name]: e.target.value,
                     }))
                   }
-                  className="w-full rounded-lg border border-[#B8C8E3] bg-white px-3.5 py-2.5 text-sm text-[#050914] focus:border-[#0B5FFF]"
+                  className="w-full rounded-sm border border-[#cfd6e0] bg-white px-3.5 py-2.5 text-sm text-[#192f59] focus:border-[#005eab]"
                 >
                   <option value="">
                     {locale === "de" ? "Bitte wählen..." : "Select an option..."}
@@ -556,10 +556,10 @@ export function SmartForm({
               <div key={field.name} className="sm:col-span-2">
                 <label
                   htmlFor={fieldId}
-                  className="block text-sm font-medium text-[#050914] mb-1.5"
+                  className="block text-sm font-medium text-[#192f59] mb-1.5"
                 >
                   {t(field.label, locale)}{" "}
-                  {field.required && <span className="text-[#0B5FFF]">*</span>}
+                  {field.required && <span className="text-[#005eab]">*</span>}
                 </label>
                 <input
                   id={fieldId}
@@ -573,10 +573,10 @@ export function SmartForm({
                       [field.name]: selectedFile,
                     }));
                   }}
-                  className="block w-full rounded-lg border border-dashed border-[#B8C8E3] bg-[#F4F7FC] px-3.5 py-2.5 text-sm text-[#050914] file:mr-4 file:rounded-md file:border-0 file:bg-[#050914] file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white hover:file:bg-[#0B5FFF]"
+                  className="block w-full rounded-sm border border-dashed border-[#cfd6e0] bg-[#f3f3f3] px-3.5 py-2.5 text-sm text-[#192f59] file:mr-4 file:rounded-md file:border-0 file:bg-[#192f59] file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white hover:file:bg-[#005eab]"
                 />
                 {files[field.name] && (
-                  <p className="mt-1 text-xs text-[#0745C4]">
+                  <p className="mt-1 text-xs text-[#004b8a]">
                     {files[field.name]?.name}
                   </p>
                 )}
@@ -588,10 +588,10 @@ export function SmartForm({
             <div key={field.name} className={isWide ? "sm:col-span-2" : ""}>
               <label
                 htmlFor={fieldId}
-                className="block text-sm font-medium text-[#050914] mb-1.5"
+                className="block text-sm font-medium text-[#192f59] mb-1.5"
               >
                 {t(field.label, locale)}{" "}
-                {field.required && <span className="text-[#0B5FFF]">*</span>}
+                {field.required && <span className="text-[#005eab]">*</span>}
               </label>
               <input
                 id={fieldId}
@@ -610,7 +610,7 @@ export function SmartForm({
                     [field.name]: e.target.value,
                   }))
                 }
-                className="w-full rounded-lg border border-[#B8C8E3] bg-white px-3.5 py-2.5 text-sm text-[#050914] read-only:bg-[#F4F7FC] focus:border-[#0B5FFF]"
+                className="w-full rounded-sm border border-[#cfd6e0] bg-white px-3.5 py-2.5 text-sm text-[#192f59] read-only:bg-[#f3f3f3] focus:border-[#005eab]"
               />
             </div>
           );
@@ -619,9 +619,9 @@ export function SmartForm({
 
       {/* HR Isolation & Retention notice on Forms 11 & 12 */}
       {def.isHrIsolated && (
-        <div className="rounded-lg border border-[#0B5FFF]/30 bg-[#EBF2FF] p-4 text-xs sm:text-sm text-[#050914] space-y-2.5">
+        <div className="rounded-sm border border-[#005eab]/30 bg-[#eef3f8] p-4 text-xs sm:text-sm text-[#192f59] space-y-2.5">
           <div className="flex items-start gap-2">
-            <ShieldCheck className="h-4 w-4 text-[#0745C4] shrink-0 mt-0.5" />
+            <ShieldCheck className="h-4 w-4 text-[#004b8a] shrink-0 mt-0.5" />
             <p>{dict.forms.privacyNoteHr}</p>
           </div>
           <label className="flex items-start gap-2.5 cursor-pointer">
@@ -629,9 +629,9 @@ export function SmartForm({
               type="checkbox"
               checked={extendedCvConsent}
               onChange={(e) => setExtendedCvConsent(e.target.checked)}
-              className="mt-0.5 h-4 w-4 accent-[#0B5FFF]"
+              className="mt-0.5 h-4 w-4 accent-[#005eab]"
             />
-            <span className="text-xs text-[#2C3649]">
+            <span className="text-xs text-[#3e3e3e]">
               {dict.forms.extendedCvConsent}
             </span>
           </label>
@@ -639,14 +639,14 @@ export function SmartForm({
       )}
 
       {/* Privacy-friendly spam verification + consents */}
-      <div className="space-y-3 rounded-lg border border-[#DCE5F2] bg-[#F4F7FC] p-4">
+      <div className="space-y-3 rounded-sm border border-[#e6e6e6] bg-[#f3f3f3] p-4">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <label
             htmlFor={`${uid}-spam`}
-            className="text-sm font-medium text-[#050914]"
+            className="text-sm font-medium text-[#192f59]"
           >
             {dict.forms.spamChallengeLabel}: What is {challenge[0]} +{" "}
-            {challenge[1]}? <span className="text-[#0B5FFF]">*</span>
+            {challenge[1]}? <span className="text-[#005eab]">*</span>
           </label>
           <input
             id={`${uid}-spam`}
@@ -655,7 +655,7 @@ export function SmartForm({
             inputMode="numeric"
             value={spamAnswer}
             onChange={(e) => setSpamAnswer(e.target.value)}
-            className="w-28 rounded-md border border-[#B8C8E3] bg-white px-3 py-1.5 text-sm text-[#050914]"
+            className="w-28 rounded-md border border-[#cfd6e0] bg-white px-3 py-1.5 text-sm text-[#192f59]"
           />
         </div>
 
@@ -665,10 +665,10 @@ export function SmartForm({
             required
             checked={gdprConsent}
             onChange={(e) => setGdprConsent(e.target.checked)}
-            className="mt-0.5 h-4 w-4 accent-[#0B5FFF]"
+            className="mt-0.5 h-4 w-4 accent-[#005eab]"
           />
-          <span className="text-xs sm:text-sm text-[#2C3649]">
-            {dict.forms.gdprConsent} <span className="text-[#0B5FFF]">*</span>
+          <span className="text-xs sm:text-sm text-[#3e3e3e]">
+            {dict.forms.gdprConsent} <span className="text-[#005eab]">*</span>
           </span>
         </label>
 
@@ -677,9 +677,9 @@ export function SmartForm({
             type="checkbox"
             checked={newsletterOptIn}
             onChange={(e) => setNewsletterOptIn(e.target.checked)}
-            className="mt-0.5 h-4 w-4 accent-[#0B5FFF]"
+            className="mt-0.5 h-4 w-4 accent-[#005eab]"
           />
-          <span className="text-xs sm:text-sm text-[#4E5B73]">
+          <span className="text-xs sm:text-sm text-[#5e5e5e]">
             {dict.forms.newsletterOptIn}
           </span>
         </label>
@@ -689,11 +689,11 @@ export function SmartForm({
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex items-center justify-center rounded-lg bg-[#0B5FFF] px-6 py-3 text-sm font-semibold text-white hover:bg-[#0745C4] disabled:opacity-60 transition-colors cursor-pointer"
+          className="inline-flex items-center justify-center rounded-sm bg-[#005eab] px-6 py-3 text-sm font-semibold text-white hover:bg-[#004b8a] disabled:opacity-60 transition-colors cursor-pointer"
         >
           {submitting ? dict.forms.submitting : dict.forms.submit}
         </button>
-        <p className="text-xs text-[#4E5B73]">
+        <p className="text-xs text-[#5e5e5e]">
           {getReplyPromiseText(def.replyTimeDays, locale)}
         </p>
       </div>

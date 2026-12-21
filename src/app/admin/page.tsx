@@ -53,7 +53,7 @@ export default function AdminPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-[#050914] text-white flex items-center justify-center text-sm">
+        <div className="min-h-screen bg-[#192f59] text-white flex items-center justify-center text-sm">
           Loading OmniIntelli CMS Console...
         </div>
       }

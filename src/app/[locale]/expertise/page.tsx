@@ -52,22 +52,23 @@ export default async function ExpertiseIndexPage({
             ? "Unsere Fachbereiche verbinden Forschung, Softwareprodukte, Beratung und Expertennetzwerk zu durchgängigen Lösungen."
             : "Each expertise area connects directly to our products, services, vetted specialists and industry programmes."
         }
+        imageUrl="/images/research-lab.jpg"
       />
 
-      <section className="bg-white py-16 border-b border-[#DCE5F2]">
+      <section className="bg-white py-16 border-b border-[#e6e6e6]">
         <div className="oi-container space-y-8">
           {/* Human Factors bridge card */}
-          <div className="rounded-2xl border border-[#0B5FFF]/30 bg-[#EBF2FF] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div className="rounded border border-[#005eab]/30 bg-[#eef3f8] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div className="flex items-start gap-3">
               <FlaskConical
-                className="h-6 w-6 text-[#0745C4] shrink-0 mt-0.5"
+                className="h-6 w-6 text-[#004b8a] shrink-0 mt-0.5"
                 aria-hidden="true"
               />
               <div>
-                <h2 className="font-display text-xl font-bold text-[#050914]">
+                <h2 className="font-display text-xl font-bold text-[#192f59]">
                   Human Factors &amp; UX Research
                 </h2>
-                <p className="mt-1 text-sm text-[#2C3649]">
+                <p className="mt-1 text-sm text-[#3e3e3e]">
                   {locale === "de"
                     ? "Grundlage all unserer Systeme: Nutzerstudien, kognitive Belastung, Vertrauen und Prototypen."
                     : "Our foundation across every discipline: user studies, workload safety, trust calibration and prototypes."}
@@ -76,7 +77,7 @@ export default async function ExpertiseIndexPage({
             </div>
             <Link
               href={localePath(locale, "/human-factors-research")}
-              className="shrink-0 inline-flex items-center gap-2 rounded-lg bg-[#050914] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0B5FFF] transition-colors"
+              className="shrink-0 inline-flex items-center gap-2 rounded-sm bg-[#192f59] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#005eab] transition-colors"
             >
               {locale === "de" ? "Forschungsbereich" : "Explore Research"}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -87,16 +88,16 @@ export default async function ExpertiseIndexPage({
             {cms.expertiseAreas.map((area) => (
               <article
                 key={area.slug}
-                className="rounded-2xl border border-[#DCE5F2] bg-[#F4F7FC] p-6 flex flex-col justify-between hover:border-[#0B5FFF] transition-colors"
+                className="rounded border border-[#e6e6e6] bg-[#f3f3f3] p-6 flex flex-col justify-between hover:border-[#005eab] transition-colors"
               >
                 <div>
-                  <h2 className="font-display text-xl font-bold text-[#050914]">
+                  <h2 className="font-display text-xl font-bold text-[#192f59]">
                     {t(area.title, locale)}
                   </h2>
-                  <p className="mt-2 text-sm text-[#323B4D] leading-relaxed">
+                  <p className="mt-2 text-sm text-[#3e3e3e] leading-relaxed">
                     {t(area.shortSummary, locale)}
                   </p>
-                  <ul className="mt-4 space-y-1.5 text-xs text-[#2C3649]">
+                  <ul className="mt-4 space-y-1.5 text-xs text-[#3e3e3e]">
                     {tList(area.whatWeCover, locale)
                       .slice(0, 4)
                       .map((item) => (
@@ -104,10 +105,10 @@ export default async function ExpertiseIndexPage({
                       ))}
                   </ul>
                 </div>
-                <div className="mt-6 pt-4 border-t border-[#DCE5F2]">
+                <div className="mt-6 pt-4 border-t border-[#e6e6e6]">
                   <Link
                     href={localePath(locale, `/expertise/${area.slug}`)}
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0745C4] hover:text-[#050914]"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#004b8a] hover:text-[#192f59]"
                   >
                     {locale === "de" ? "Kompetenzfeld öffnen" : "Explore area"}
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />

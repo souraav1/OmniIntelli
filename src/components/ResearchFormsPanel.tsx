@@ -41,11 +41,11 @@ export function ResearchFormsPanel({
   ];
 
   return (
-    <div id="collaborate" className="rounded-2xl border border-[#DCE5F2] bg-white shadow-sm overflow-hidden">
+    <div id="collaborate" className="rounded border border-[#e6e6e6] bg-white shadow-sm overflow-hidden">
       <div
         role="tablist"
         aria-label="Research enquiry forms"
-        className="grid grid-cols-1 md:grid-cols-3 border-b border-[#DCE5F2] bg-[#F4F7FC]"
+        className="grid grid-cols-1 md:grid-cols-3 border-b border-[#e6e6e6] bg-[#f3f3f3]"
       >
         {tabs.map((tab) => {
           const active = activeTab === tab.num;
@@ -56,14 +56,14 @@ export function ResearchFormsPanel({
               role="tab"
               aria-selected={active}
               onClick={() => setActiveTab(tab.num)}
-              className={`text-left px-5 py-4 border-b-2 md:border-b-0 md:border-r last:border-r-0 border-[#DCE5F2] transition-colors cursor-pointer ${
+              className={`text-left px-5 py-4 border-b-2 md:border-b-0 md:border-r last:border-r-0 border-[#e6e6e6] transition-colors cursor-pointer ${
                 active
-                  ? "bg-white border-t-2 border-t-[#0B5FFF] text-[#050914]"
-                  : "text-[#323B4D] hover:bg-white/60"
+                  ? "bg-white border-t-2 border-t-[#005eab] text-[#192f59]"
+                  : "text-[#3e3e3e] hover:bg-white/60"
               }`}
             >
               <span className="block text-sm font-bold">{tab.label}</span>
-              <span className="block text-xs text-[#4E5B73] mt-0.5">
+              <span className="block text-xs text-[#5e5e5e] mt-0.5">
                 {tab.desc}
               </span>
             </button>

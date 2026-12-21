@@ -126,6 +126,7 @@ export default async function HumanFactorsResearchPage({
             ? "Wir verbinden Psychologie, Ingenieurwesen, Data Science und KI, um Systeme zu entwickeln, denen Menschen vertrauen und die sie souverän nutzen. Von Nutzerstudien bis zu funktionierenden Prototypen richten wir Technologie an den Menschen aus."
             : "We combine psychology, engineering, data science and AI to design technology people trust and use well. From user studies to working prototypes, we make sure systems fit the people who rely on them."
         }
+        imageUrl="/images/research-lab.jpg"
       >
         <TalkTriggerButton
           label={locale === "de" ? "Sprechen wir miteinander" : "Let's talk"}
@@ -133,7 +134,7 @@ export default async function HumanFactorsResearchPage({
         />
         <Link
           href={localePath(locale, "/human-factors-research/reports")}
-          className="inline-flex items-center gap-2 rounded-lg border border-white/30 bg-[#0B1224] px-5 py-3 text-sm font-semibold text-white hover:border-[#5B9BFF] hover:text-[#5B9BFF] transition-colors"
+          className="inline-flex items-center gap-2 rounded-sm border border-white/30 bg-[#1a2742] px-5 py-3 text-sm font-semibold text-white hover:border-[#94a8d1] hover:text-[#94a8d1] transition-colors"
         >
           <FileText className="h-4 w-4" aria-hidden="true" />
           {locale === "de" ? "Branchenberichte" : "Industry Reports"}
@@ -141,61 +142,78 @@ export default async function HumanFactorsResearchPage({
       </PageHero>
 
       {/* Three Service Sections */}
-      <section className="bg-white py-16 border-b border-[#DCE5F2]">
+      <section className="bg-white py-16 border-b border-[#e6e6e6]">
         <div className="oi-container space-y-10">
-          <div className="max-w-2xl">
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#050914]">
-              {locale === "de"
-                ? "Unser Forschungsportfolio"
-                : "Research & Prototyping Portfolio"}
-            </h2>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-6 space-y-2">
+              <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#192f59]">
+                {locale === "de"
+                  ? "Unser Forschungsportfolio"
+                  : "Research & Prototyping Portfolio"}
+              </h2>
+              <p className="text-sm sm:text-base text-[#3e3e3e]">
+                {locale === "de"
+                  ? "Empirische Nutzerstudien, interaktive Demonstratoren und kooperative EU-Forschungsprojekte."
+                  : "Empirical user studies, interactive demonstrators and collaborative EU-funded research projects."}
+              </p>
+            </div>
+            <div className="lg:col-span-6">
+              <div className="aspect-[16/9] w-full overflow-hidden rounded border border-[#e6e6e6] bg-[#192f59]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/research-lab.jpg"
+                  alt="Human factors usability research session in a modern design lab"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+            </div>
           </div>
 
           <div className="space-y-8">
             {cms.researchServices.map((item) => (
               <article
                 key={item.id}
-                className="rounded-2xl border border-[#DCE5F2] bg-[#F4F7FC] p-6 sm:p-8 space-y-6"
+                className="rounded border border-[#e6e6e6] bg-[#f3f3f3] p-6 sm:p-8 space-y-6"
               >
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
                   <div className="lg:col-span-6 space-y-3">
-                    <span className="font-mono text-xs font-bold text-[#0B5FFF]">
+                    <span className="font-mono text-xs font-bold text-[#005eab]">
                       {item.number}
                     </span>
-                    <h3 className="font-display text-2xl font-bold text-[#050914]">
+                    <h3 className="font-display text-2xl font-bold text-[#192f59]">
                       {t(item.title, locale)}
                     </h3>
-                    <p className="text-sm sm:text-base text-[#323B4D] leading-relaxed">
+                    <p className="text-sm sm:text-base text-[#3e3e3e] leading-relaxed">
                       {t(item.description, locale)}
                     </p>
-                    <div className="rounded-lg border border-[#DCE5F2] bg-white p-4">
-                      <p className="text-xs font-bold uppercase tracking-wider text-[#0745C4] mb-1">
+                    <div className="rounded-sm border border-[#e6e6e6] bg-white p-4">
+                      <p className="text-xs font-bold uppercase tracking-wider text-[#004b8a] mb-1">
                         {locale === "de" ? "Leistungsumfang" : "What clients get"}
                       </p>
-                      <p className="text-sm text-[#050914]">
+                      <p className="text-sm text-[#192f59]">
                         {t(item.whatClientsGet, locale)}
                       </p>
                     </div>
                   </div>
 
                   <div className="lg:col-span-6 space-y-4">
-                    <div className="rounded-xl border border-[#DCE5F2] bg-white p-5">
-                      <p className="text-xs font-bold uppercase tracking-wider text-[#050914]">
+                    <div className="rounded-sm border border-[#e6e6e6] bg-white p-5">
+                      <p className="text-xs font-bold uppercase tracking-wider text-[#192f59]">
                         {locale === "de" ? "Referenzprojekt" : "Reference project"}
                       </p>
-                      <h4 className="mt-1 font-display text-base font-bold text-[#0745C4]">
+                      <h4 className="mt-1 font-display text-base font-bold text-[#004b8a]">
                         {t(item.referenceProject.title, locale)}
                       </h4>
-                      <p className="mt-2 text-sm text-[#323B4D]">
+                      <p className="mt-2 text-sm text-[#3e3e3e]">
                         {t(item.referenceProject.summary, locale)}
                       </p>
                     </div>
 
-                    <blockquote className="rounded-xl border border-[#1B2845] bg-[#050914] p-5 text-white">
-                      <p className="text-sm italic text-[#D8E3F8]">
+                    <blockquote className="rounded-sm border border-[#2b3d63] bg-[#192f59] p-5 text-white">
+                      <p className="text-sm italic text-[#e4eaf4]">
                         {t(item.clientQuote.quote, locale)}
                       </p>
-                      <footer className="mt-2 text-xs font-semibold text-[#5B9BFF]">
+                      <footer className="mt-2 text-xs font-semibold text-[#94a8d1]">
                         — {t(item.clientQuote.attribution, locale)}
                       </footer>
                     </blockquote>
@@ -216,7 +234,7 @@ export default async function HumanFactorsResearchPage({
       </section>
 
       {/* Research Focus Areas */}
-      <section className="bg-[#050914] text-white py-16 border-b border-[#1B2845]">
+      <section className="bg-[#192f59] text-white py-16 border-b border-[#2b3d63]">
         <div className="oi-container">
           <h2 className="font-display text-2xl sm:text-3xl font-bold mb-8">
             {locale === "de"
@@ -227,10 +245,10 @@ export default async function HumanFactorsResearchPage({
             {focusAreas.map((area) => (
               <div
                 key={area}
-                className="rounded-xl border border-[#1B2845] bg-[#0B1224] p-5 flex items-start gap-3"
+                className="rounded-sm border border-[#2b3d63] bg-[#1a2742] p-5 flex items-start gap-3"
               >
                 <CheckCircle2
-                  className="h-5 w-5 text-[#5B9BFF] shrink-0 mt-0.5"
+                  className="h-5 w-5 text-[#94a8d1] shrink-0 mt-0.5"
                   aria-hidden="true"
                 />
                 <span className="text-sm sm:text-base font-medium text-white">
@@ -243,9 +261,9 @@ export default async function HumanFactorsResearchPage({
       </section>
 
       {/* Our Approach (4 steps) */}
-      <section className="bg-white py-16 border-b border-[#DCE5F2]">
+      <section className="bg-white py-16 border-b border-[#e6e6e6]">
         <div className="oi-container">
-          <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#050914] mb-8">
+          <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#192f59] mb-8">
             {locale === "de"
               ? "Unser Vorgehen im nutzerzentrierten Design"
               : "Our user-centred research approach"}
@@ -254,15 +272,15 @@ export default async function HumanFactorsResearchPage({
             {approachSteps.map((step) => (
               <div
                 key={step.num}
-                className="rounded-xl border border-[#DCE5F2] bg-[#F4F7FC] p-6"
+                className="rounded-sm border border-[#e6e6e6] bg-[#f3f3f3] p-6"
               >
-                <span className="font-mono text-xs font-bold text-[#0B5FFF]">
+                <span className="font-mono text-xs font-bold text-[#005eab]">
                   {step.num}
                 </span>
-                <h3 className="mt-2 font-display text-lg font-bold text-[#050914]">
+                <h3 className="mt-2 font-display text-lg font-bold text-[#192f59]">
                   {step.title}
                 </h3>
-                <p className="mt-2 text-sm text-[#323B4D]">{step.desc}</p>
+                <p className="mt-2 text-sm text-[#3e3e3e]">{step.desc}</p>
               </div>
             ))}
           </div>
@@ -270,14 +288,14 @@ export default async function HumanFactorsResearchPage({
       </section>
 
       {/* R&D Forms: Form 2, Form 4, Form 3 */}
-      <section className="bg-[#F4F7FC] py-16">
+      <section className="bg-[#f3f3f3] py-16">
         <div className="oi-container space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-widest text-[#0B5FFF]">
+              <p className="text-xs font-semibold uppercase tracking-widest text-[#005eab]">
                 R&amp;D Desk · research@omniintelli.ai
               </p>
-              <h2 className="mt-1 font-display text-2xl sm:text-3xl font-bold text-[#050914]">
+              <h2 className="mt-1 font-display text-2xl sm:text-3xl font-bold text-[#192f59]">
                 {locale === "de"
                   ? "Forschungspartnerschaft, Studie oder Bericht anfragen"
                   : "Start a research partnership, custom study or report request"}
@@ -285,7 +303,7 @@ export default async function HumanFactorsResearchPage({
             </div>
             <Link
               href={localePath(locale, "/human-factors-research/reports")}
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0745C4] hover:text-[#050914]"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#004b8a] hover:text-[#192f59]"
             >
               {locale === "de" ? "Alle Berichte ansehen" : "View Reports hub"}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />

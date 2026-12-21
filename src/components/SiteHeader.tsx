@@ -20,48 +20,48 @@ export function SiteHeader({ locale }: { locale: Locale }) {
   const deHref = localePath("de", baseRoute);
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur border-b border-[#DCE5F2]">
+    <header className="sticky top-0 z-40 w-full bg-white shadow-[0_1px_4px_rgba(0,0,0,0.1)] border-b border-[#e6e6e6]">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-[#0B5FFF] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-sm focus:bg-[#005eab] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
       >
         {dict.skipToContent}
       </a>
 
-      {/* Obsidian Utility Strip */}
-      <div className="bg-[#050914] text-white text-xs border-b border-[#1B2845]">
+      {/* Institutional Navy Utility Strip (inspired by esdst.eu) */}
+      <div className="bg-[#192f59] text-white text-xs border-b border-[#2b3d63]">
         <div className="oi-container flex flex-wrap items-center justify-between gap-2 py-2">
-          <p className="text-[#D8E3F8] truncate max-w-[260px] sm:max-w-none">
+          <p className="text-[#e4eaf4] truncate max-w-[260px] sm:max-w-none">
             {dict.utilityBanner}
           </p>
           <div className="flex items-center gap-4">
             <Link
               href={localePath(locale, "/products/support")}
-              className="hidden sm:inline text-[#D8E3F8] hover:text-white transition-colors"
+              className="hidden sm:inline text-[#e4eaf4] hover:text-white transition-colors"
             >
               {dict.supportLink}
             </Link>
             <Link
               href="/admin"
-              className="hidden sm:inline text-[#5B9BFF] hover:text-white transition-colors font-medium"
+              className="hidden sm:inline text-[#94a8d1] hover:text-white transition-colors font-medium"
             >
               {dict.cmsLink}
             </Link>
 
             <div
-              className="inline-flex items-center gap-1 rounded border border-[#1B2845] bg-[#0B1224] px-1.5 py-0.5"
+              className="inline-flex items-center gap-1 rounded-sm border border-[#2b3d63] bg-[#1a2742] px-1.5 py-0.5"
               role="group"
               aria-label={dict.languageLabel}
             >
-              <Globe className="h-3 w-3 text-[#5B9BFF] mr-0.5" aria-hidden="true" />
+              <Globe className="h-3 w-3 text-[#94a8d1] mr-0.5" aria-hidden="true" />
               <Link
                 href={enHref}
                 lang="en"
                 hrefLang="en"
-                className={`px-1.5 py-0.5 rounded text-[11px] font-semibold transition-colors ${
+                className={`px-1.5 py-0.5 rounded-sm text-[11px] font-semibold transition-colors ${
                   locale === "en"
-                    ? "bg-[#0B5FFF] text-white"
-                    : "text-[#D8E3F8] hover:text-white"
+                    ? "bg-[#005eab] text-white"
+                    : "text-[#e4eaf4] hover:text-white"
                 }`}
               >
                 EN
@@ -70,10 +70,10 @@ export function SiteHeader({ locale }: { locale: Locale }) {
                 href={deHref}
                 lang="de"
                 hrefLang="de"
-                className={`px-1.5 py-0.5 rounded text-[11px] font-semibold transition-colors ${
+                className={`px-1.5 py-0.5 rounded-sm text-[11px] font-semibold transition-colors ${
                   locale === "de"
-                    ? "bg-[#0B5FFF] text-white"
-                    : "text-[#D8E3F8] hover:text-white"
+                    ? "bg-[#005eab] text-white"
+                    : "text-[#e4eaf4] hover:text-white"
                 }`}
               >
                 DE
@@ -83,7 +83,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
             <button
               type="button"
               onClick={() => openExpertModal()}
-              className="inline-flex items-center gap-1.5 rounded bg-[#0B5FFF] px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-[#5B9BFF] hover:text-[#050914] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-sm bg-[#005eab] px-3 py-1 text-[11px] font-semibold text-white hover:bg-[#004b8a] transition-colors cursor-pointer"
             >
               <MessageSquare className="h-3 w-3" aria-hidden="true" />
               {dict.talkToExpert}
@@ -93,7 +93,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
       </div>
 
       {/* Main Navigation Bar (Exact 11 items in required order) */}
-      <div className="oi-container flex items-center justify-between gap-4 py-3.5">
+      <div className="oi-container flex items-center justify-between gap-4 py-4">
         <Link
           href={localePath(locale, "/")}
           className="shrink-0"
@@ -115,7 +115,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${item.label} — ${dict.externalTrainingNote}`}
-                  className="inline-flex items-center gap-0.5 rounded-md border border-[#DCE5F2] bg-[#F4F7FC] px-2.5 py-1 text-[13px] font-semibold text-[#0745C4] hover:border-[#0B5FFF] hover:bg-[#EBF2FF] transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-1 rounded-sm border border-[#005eab]/40 bg-[#eef3f8] px-3 py-1.5 text-[13px] font-semibold text-[#005eab] hover:bg-[#005eab] hover:text-white transition-colors whitespace-nowrap"
                 >
                   {item.label}
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -135,10 +135,10 @@ export function SiteHeader({ locale }: { locale: Locale }) {
                 key={item.href}
                 href={target}
                 aria-current={active ? "page" : undefined}
-                className={`text-[13px] font-medium whitespace-nowrap transition-colors py-1 border-b-2 ${
+                className={`text-[13px] whitespace-nowrap transition-colors py-1.5 border-b-2 ${
                   active
-                    ? "border-[#0B5FFF] text-[#050914] font-semibold"
-                    : "border-transparent text-[#323B4D] hover:text-[#0B5FFF]"
+                    ? "border-[#005eab] text-[#192f59] font-semibold"
+                    : "border-transparent text-[#383838] font-medium hover:text-[#005eab]"
                 }`}
               >
                 {item.label}
@@ -153,7 +153,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
           aria-expanded={mobileOpen}
           aria-controls="mobile-nav-drawer"
           aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-          className="xl:hidden inline-flex items-center gap-2 rounded-lg border border-[#DCE5F2] px-3 py-2 text-sm font-semibold text-[#050914] hover:border-[#0B5FFF] cursor-pointer"
+          className="xl:hidden inline-flex items-center gap-2 rounded-sm border border-[#e6e6e6] px-3 py-2 text-sm font-semibold text-[#192f59] hover:border-[#005eab] cursor-pointer"
         >
           {mobileOpen ? (
             <X className="h-5 w-5" aria-hidden="true" />
@@ -168,7 +168,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
       {mobileOpen && (
         <div
           id="mobile-nav-drawer"
-          className="xl:hidden border-t border-[#DCE5F2] bg-white"
+          className="xl:hidden border-t border-[#e6e6e6] bg-white"
         >
           <nav
             aria-label={locale === "de" ? "Mobile Navigation" : "Mobile navigation"}
@@ -183,7 +183,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => setMobileOpen(false)}
-                    className="mt-2 flex items-center justify-between rounded-lg border border-[#0B5FFF]/30 bg-[#F4F7FC] px-3.5 py-2.5 text-sm font-semibold text-[#0745C4]"
+                    className="mt-2 flex items-center justify-between rounded-sm border border-[#005eab]/40 bg-[#eef3f8] px-3.5 py-2.5 text-sm font-semibold text-[#005eab]"
                   >
                     <span>{item.label} (ESDST School)</span>
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -202,28 +202,28 @@ export function SiteHeader({ locale }: { locale: Locale }) {
                   href={target}
                   onClick={() => setMobileOpen(false)}
                   aria-current={active ? "page" : undefined}
-                  className={`rounded-lg px-3.5 py-2.5 text-sm font-medium ${
+                  className={`rounded-sm px-3.5 py-2.5 text-sm font-medium ${
                     active
-                      ? "bg-[#EBF2FF] text-[#0745C4] font-semibold"
-                      : "text-[#050914] hover:bg-[#F4F7FC]"
+                      ? "bg-[#eef3f8] text-[#005eab] font-semibold"
+                      : "text-[#161616] hover:bg-[#f3f3f3]"
                   }`}
                 >
                   {item.label}
                 </Link>
               );
             })}
-            <div className="mt-3 pt-3 border-t border-[#DCE5F2] flex flex-wrap gap-3">
+            <div className="mt-3 pt-3 border-t border-[#e6e6e6] flex flex-wrap gap-3">
               <Link
                 href={localePath(locale, "/products/support")}
                 onClick={() => setMobileOpen(false)}
-                className="text-sm font-medium text-[#323B4D] underline"
+                className="text-sm font-medium text-[#3e3e3e] underline"
               >
                 {dict.supportLink}
               </Link>
               <Link
                 href="/admin"
                 onClick={() => setMobileOpen(false)}
-                className="text-sm font-semibold text-[#0745C4] underline"
+                className="text-sm font-semibold text-[#005eab] underline"
               >
                 {dict.cmsLink}
               </Link>

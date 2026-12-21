@@ -51,14 +51,14 @@ export function InsightsExplorer({
 
   return (
     <div className="space-y-8">
-      <div className="rounded-2xl border border-[#DCE5F2] bg-[#F4F7FC] p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div className="rounded border border-[#e6e6e6] bg-[#f3f3f3] p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div className="flex flex-wrap items-center gap-3">
-          <label className="text-xs font-semibold uppercase tracking-wider text-[#050914]">
+          <label className="text-xs font-semibold uppercase tracking-wider text-[#192f59]">
             {locale === "de" ? "Thema:" : "Topic:"}
             <select
               value={selectedTopic}
               onChange={(e) => setSelectedTopic(e.target.value)}
-              className="ml-2 rounded-lg border border-[#B8C8E3] bg-white px-3 py-1.5 text-sm font-medium text-[#050914]"
+              className="ml-2 rounded-sm border border-[#cfd6e0] bg-white px-3 py-1.5 text-sm font-medium text-[#192f59]"
             >
               <option value="all">
                 {locale === "de" ? "Alle Themen" : "All topics"}
@@ -71,12 +71,12 @@ export function InsightsExplorer({
             </select>
           </label>
 
-          <label className="text-xs font-semibold uppercase tracking-wider text-[#050914]">
+          <label className="text-xs font-semibold uppercase tracking-wider text-[#192f59]">
             {locale === "de" ? "Branche:" : "Industry:"}
             <select
               value={selectedIndustry}
               onChange={(e) => setSelectedIndustry(e.target.value)}
-              className="ml-2 rounded-lg border border-[#B8C8E3] bg-white px-3 py-1.5 text-sm font-medium text-[#050914]"
+              className="ml-2 rounded-sm border border-[#cfd6e0] bg-white px-3 py-1.5 text-sm font-medium text-[#192f59]"
             >
               <option value="all">
                 {locale === "de" ? "Alle Branchen" : "All industries"}
@@ -90,15 +90,15 @@ export function InsightsExplorer({
           </label>
         </div>
 
-        <span className="text-xs text-[#4E5B73]">
+        <span className="text-xs text-[#5e5e5e]">
           {filtered.length}{" "}
           {locale === "de" ? "Einträge angezeigt" : "items shown"}
         </span>
       </div>
 
       {filtered.length === 0 ? (
-        <div className="rounded-xl border border-[#DCE5F2] bg-white p-10 text-center space-y-3">
-          <p className="text-sm text-[#323B4D]">
+        <div className="rounded-sm border border-[#e6e6e6] bg-white p-10 text-center space-y-3">
+          <p className="text-sm text-[#3e3e3e]">
             {locale === "de"
               ? "Keine Beiträge für diese Filterkombination gefunden."
               : "No insights match the selected filters."}
@@ -109,7 +109,7 @@ export function InsightsExplorer({
               setSelectedTopic("all");
               setSelectedIndustry("all");
             }}
-            className="text-sm font-semibold text-[#0745C4] underline cursor-pointer"
+            className="text-sm font-semibold text-[#004b8a] underline cursor-pointer"
           >
             {locale === "de" ? "Filter zurücksetzen" : "Reset filters"}
           </button>
@@ -119,15 +119,15 @@ export function InsightsExplorer({
           {filtered.map((item) => (
             <article
               key={item.slug}
-              className={`rounded-2xl border p-6 flex flex-col justify-between transition-colors ${
+              className={`rounded border p-6 flex flex-col justify-between transition-colors ${
                 item.isGatedReport
-                  ? "border-2 border-[#0B5FFF] bg-white"
-                  : "border-[#DCE5F2] bg-[#F4F7FC] hover:border-[#0B5FFF]"
+                  ? "border-2 border-[#005eab] bg-white"
+                  : "border-[#e6e6e6] bg-[#f3f3f3] hover:border-[#005eab]"
               }`}
             >
               <div className="space-y-3">
                 {item.imageUrl && (
-                  <div className="aspect-[16/9] w-full overflow-hidden rounded-lg border border-[#DCE5F2] bg-[#050914]">
+                  <div className="aspect-[16/9] w-full overflow-hidden rounded-sm border border-[#e6e6e6] bg-[#192f59]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={item.imageUrl}
@@ -137,31 +137,31 @@ export function InsightsExplorer({
                   </div>
                 )}
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="rounded bg-[#050914] px-2.5 py-1 text-[11px] font-semibold uppercase text-white">
+                  <span className="rounded bg-[#192f59] px-2.5 py-1 text-[11px] font-semibold uppercase text-white">
                     {typeLabel(item.type)}
                   </span>
                   {item.isEuFunded && (
-                    <span className="rounded bg-[#EBF2FF] px-2 py-0.5 text-[11px] font-semibold text-[#0745C4]">
+                    <span className="rounded bg-[#eef3f8] px-2 py-0.5 text-[11px] font-semibold text-[#004b8a]">
                       EU Project
                     </span>
                   )}
                 </div>
 
-                <h2 className="font-display text-lg font-bold text-[#050914]">
+                <h2 className="font-display text-lg font-bold text-[#192f59]">
                   {t(item.title, locale)}
                 </h2>
-                <p className="text-sm text-[#323B4D] leading-relaxed">
+                <p className="text-sm text-[#3e3e3e] leading-relaxed">
                   {t(item.summary, locale)}
                 </p>
               </div>
 
-              <div className="mt-5 pt-4 border-t border-[#DCE5F2] flex items-center justify-between gap-3">
-                <span className="text-xs text-[#4E5B73]">
+              <div className="mt-5 pt-4 border-t border-[#e6e6e6] flex items-center justify-between gap-3">
+                <span className="text-xs text-[#5e5e5e]">
                   {t(item.topic, locale)}
                 </span>
                 <Link
                   href={localePath(locale, `/insights/${item.slug}`)}
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0745C4] hover:text-[#050914]"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#004b8a] hover:text-[#192f59]"
                 >
                   {item.isGatedReport ? (
                     <>

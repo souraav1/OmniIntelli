@@ -8,7 +8,6 @@ import {
   FlaskConical,
   Mail,
   MapPin,
-  Phone,
   TrendingUp,
 } from "lucide-react";
 import {
@@ -101,39 +100,40 @@ export default async function AboutPage({
             : "The bridge between people and intelligent technology."
         }
         description={t(cms.site.positioning, locale)}
+        imageUrl="/images/office-malta.jpg"
       />
 
       {/* Who we are + Mission & Vision */}
-      <section className="bg-white py-16 border-b border-[#DCE5F2]">
+      <section className="bg-white py-16 border-b border-[#e6e6e6]">
         <div className="oi-container grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-7 space-y-4">
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#050914]">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#192f59]">
               {locale === "de" ? "Wer wir sind" : "Who we are"}
             </h2>
-            <p className="text-base text-[#323B4D] leading-relaxed">
+            <p className="text-base text-[#3e3e3e] leading-relaxed">
               {locale === "de"
                 ? "OmniIntelli ist ein interdisziplinäres Technologie- und KI-Unternehmen. Wir bringen Forschende, Ingenieure, Pädagogen und Sicherheitsspezialisten zusammen, um Organisationen beim Verstehen, Entwickeln und Einführen intelligenter Technologie zu helfen — von EU-geförderter Forschung und Branchenberichten bis zu produktiver Software, Fachberatung und praxisnaher Weiterbildung."
                 : "OmniIntelli is an interdisciplinary technology and AI company bringing together researchers, engineers, educators and security specialists to help organisations understand, build and adopt intelligent technology, from EU-funded research and industry reports to production software, expert consulting and practical training."}
             </p>
-            <p className="text-sm text-[#4E5B73]">
+            <p className="text-sm text-[#5e5e5e]">
               {t(cms.site.domainStatusNote, locale)}
             </p>
           </div>
 
           <div className="lg:col-span-5 grid gap-4">
-            <div className="rounded-xl border border-[#DCE5F2] bg-[#F4F7FC] p-6">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#0B5FFF]">
+            <div className="rounded-sm border border-[#e6e6e6] bg-[#f3f3f3] p-6">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#005eab]">
                 {locale === "de" ? "Mission" : "Our Mission"}
               </p>
-              <p className="mt-2 text-sm sm:text-base font-medium text-[#050914]">
+              <p className="mt-2 text-sm sm:text-base font-medium text-[#192f59]">
                 {t(cms.site.mission, locale)}
               </p>
             </div>
-            <div className="rounded-xl border border-[#1B2845] bg-[#050914] p-6 text-white">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#5B9BFF]">
+            <div className="rounded-sm border border-[#2b3d63] bg-[#192f59] p-6 text-white">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#94a8d1]">
                 {locale === "de" ? "Vision" : "Our Vision"}
               </p>
-              <p className="mt-2 text-sm sm:text-base font-medium text-[#D8E3F8]">
+              <p className="mt-2 text-sm sm:text-base font-medium text-[#e4eaf4]">
                 {t(cms.site.vision, locale)}
               </p>
             </div>
@@ -142,9 +142,9 @@ export default async function AboutPage({
       </section>
 
       {/* Our approach (4 icon steps) */}
-      <section className="bg-[#F4F7FC] py-16 border-b border-[#DCE5F2]">
+      <section className="bg-[#f3f3f3] py-16 border-b border-[#e6e6e6]">
         <div className="oi-container">
-          <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#050914] mb-8">
+          <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#192f59] mb-8">
             {locale === "de" ? "Unser Ansatz" : "Our approach"}
           </h2>
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -153,18 +153,18 @@ export default async function AboutPage({
               return (
                 <div
                   key={step.num}
-                  className="rounded-xl border border-[#DCE5F2] bg-white p-6"
+                  className="rounded-sm border border-[#e6e6e6] bg-white p-6"
                 >
                   <div className="flex items-center justify-between mb-4">
-                    <span className="font-mono text-xs font-bold text-[#0B5FFF]">
+                    <span className="font-mono text-xs font-bold text-[#005eab]">
                       {step.num}
                     </span>
-                    <Icon className="h-5 w-5 text-[#050914]" aria-hidden="true" />
+                    <Icon className="h-5 w-5 text-[#192f59]" aria-hidden="true" />
                   </div>
-                  <h3 className="font-display text-lg font-bold text-[#050914]">
+                  <h3 className="font-display text-lg font-bold text-[#192f59]">
                     {step.title}
                   </h3>
-                  <p className="mt-2 text-sm text-[#323B4D] leading-relaxed">
+                  <p className="mt-2 text-sm text-[#3e3e3e] leading-relaxed">
                     {step.text}
                   </p>
                 </div>
@@ -175,16 +175,16 @@ export default async function AboutPage({
       </section>
 
       {/* Core Team & Experts Network */}
-      <section className="bg-white py-16 border-b border-[#DCE5F2]">
+      <section className="bg-white py-16 border-b border-[#e6e6e6]">
         <div className="oi-container">
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10">
             <div className="max-w-2xl">
-              <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#050914]">
+              <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#192f59]">
                 {locale === "de"
                   ? "Unser Kernteam & Expertennetzwerk"
                   : "Our core team & experts network"}
               </h2>
-              <p className="mt-2 text-base text-[#323B4D]">
+              <p className="mt-2 text-base text-[#3e3e3e]">
                 {locale === "de"
                   ? "Unser Kernteam arbeitet eng mit einem spezialisierten Netzwerk aus KI, Cybersicherheit, EdTech, Automatisierung und Engineering zusammen."
                   : "Our core team works with a growing network of specialists in AI, cyber security, EdTech, automation, data and engineering."}
@@ -192,7 +192,7 @@ export default async function AboutPage({
             </div>
             <Link
               href={localePath(locale, "/careers#apply-network")}
-              className="inline-flex items-center gap-2 rounded-lg bg-[#0B5FFF] px-5 py-3 text-sm font-semibold text-white hover:bg-[#0745C4] transition-colors shrink-0"
+              className="inline-flex items-center gap-2 rounded-sm bg-[#005eab] px-5 py-3 text-sm font-semibold text-white hover:bg-[#004b8a] transition-colors shrink-0"
             >
               {locale === "de"
                 ? "Dem Expertennetzwerk beitreten"
@@ -201,11 +201,11 @@ export default async function AboutPage({
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {cms.coreTeam.map((member) => (
               <article
                 key={member.id}
-                className="rounded-xl border border-[#DCE5F2] bg-[#F4F7FC] p-5 space-y-4"
+                className="rounded-sm border border-[#e6e6e6] bg-[#f3f3f3] p-5 space-y-4"
               >
                 <PlaceholderMediaFrame
                   aspect="aspect-[4/3]"
@@ -215,13 +215,13 @@ export default async function AboutPage({
                   alt={member.namePlaceholder}
                 />
                 <div>
-                  <h3 className="font-display text-base font-bold text-[#050914]">
+                  <h3 className="font-display text-base font-bold text-[#192f59]">
                     {member.namePlaceholder}
                   </h3>
-                  <p className="text-xs font-semibold text-[#0745C4] mt-0.5">
+                  <p className="text-xs font-semibold text-[#004b8a] mt-0.5">
                     {t(member.role, locale)}
                   </p>
-                  <p className="mt-2 text-sm text-[#323B4D]">
+                  <p className="mt-2 text-sm text-[#3e3e3e]">
                     {t(member.focus, locale)}
                   </p>
                 </div>
@@ -232,9 +232,9 @@ export default async function AboutPage({
       </section>
 
       {/* Values Row */}
-      <section className="bg-[#F4F7FC] py-16 border-b border-[#DCE5F2]">
+      <section className="bg-[#f3f3f3] py-16 border-b border-[#e6e6e6]">
         <div className="oi-container">
-          <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#050914] mb-8">
+          <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#192f59] mb-8">
             {locale === "de" ? "Unsere Werte" : "Our values"}
           </h2>
           <ValuesRow values={cms.site.values} locale={locale} />
@@ -242,27 +242,27 @@ export default async function AboutPage({
       </section>
 
       {/* Partners and memberships */}
-      <section className="bg-white py-16 border-b border-[#DCE5F2]">
+      <section className="bg-white py-16 border-b border-[#e6e6e6]">
         <div className="oi-container">
           <div className="max-w-2xl mb-8">
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#050914]">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#192f59]">
               {locale === "de"
                 ? "Partner & Mitgliedschaften"
                 : "Partners and memberships"}
             </h2>
-            <p className="mt-2 text-sm text-[#323B4D]">
+            <p className="mt-2 text-sm text-[#3e3e3e]">
               {locale === "de"
-                ? "Hochschulen, EU-Konsortien, Technologiepartner und Fachverbände (Platzhalter bis zur finalen Freigabe)."
-                : "Universities, EU consortia, technology partners and associations (placeholders until confirmed)."}
+                ? "Akademische und institutionelle Partnerschaften."
+                : "Academic and institutional partnerships."}
             </p>
           </div>
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {cms.partners.map((partner) => (
               <div
                 key={partner.id}
-                className="rounded-xl border border-dashed border-[#B8C8E3] bg-[#F4F7FC] p-5 flex flex-col items-start justify-center min-h-[104px] gap-2"
+                className="rounded-sm border border-[#e6e6e6] border-l-4 border-l-[#005eab] bg-[#f3f3f3] p-6 flex flex-col items-start justify-center min-h-[104px] gap-2"
               >
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#0B5FFF]">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#005eab]">
                   {partner.group}
                 </span>
                 {partner.imageUrl ? (
@@ -273,7 +273,7 @@ export default async function AboutPage({
                     className="max-h-10 w-auto object-contain"
                   />
                 ) : null}
-                <p className="text-sm font-semibold text-[#050914]">
+                <p className="text-sm font-semibold text-[#192f59]">
                   {t(partner.namePlaceholder, locale)}
                 </p>
               </div>
@@ -283,34 +283,30 @@ export default async function AboutPage({
       </section>
 
       {/* Contact Block */}
-      <section className="bg-[#F4F7FC] py-14">
+      <section className="bg-[#f3f3f3] py-14">
         <div className="oi-container">
-          <div className="rounded-2xl border border-[#DCE5F2] bg-white p-8 grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+          <div className="rounded border border-[#e6e6e6] bg-white p-8 grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
             <div className="md:col-span-2 space-y-3">
-              <h2 className="font-display text-xl font-bold text-[#050914]">
+              <h2 className="font-display text-xl font-bold text-[#192f59]">
                 {locale === "de"
                   ? "Teilen Sie Ihre Idee mit uns. Wir lesen jede Nachricht."
                   : "Share your idea with us. We read every message."}
               </h2>
-              <div className="flex flex-wrap gap-6 text-sm text-[#323B4D]">
-                <span className="inline-flex items-center gap-2">
-                  <MapPin className="h-4 w-4 text-[#0B5FFF]" aria-hidden="true" />
-                  {t(cms.site.address, locale)}
+              <div className="flex flex-wrap gap-6 text-sm text-[#3e3e3e]">
+                <span className="inline-flex items-start gap-2">
+                  <MapPin className="h-4 w-4 text-[#005eab] shrink-0 mt-0.5" aria-hidden="true" />
+                  <span className="whitespace-pre-line">{t(cms.site.address, locale)}</span>
                 </span>
                 <span className="inline-flex items-center gap-2">
-                  <Mail className="h-4 w-4 text-[#0B5FFF]" aria-hidden="true" />
+                  <Mail className="h-4 w-4 text-[#005eab]" aria-hidden="true" />
                   {cms.site.email}
-                </span>
-                <span className="inline-flex items-center gap-2">
-                  <Phone className="h-4 w-4 text-[#0B5FFF]" aria-hidden="true" />
-                  {cms.site.phone}
                 </span>
               </div>
             </div>
             <div className="md:text-right">
               <Link
                 href={localePath(locale, "/contact")}
-                className="inline-flex items-center gap-2 rounded-lg bg-[#050914] px-5 py-3 text-sm font-semibold text-white hover:bg-[#0B5FFF] transition-colors"
+                className="inline-flex items-center gap-2 rounded-sm bg-[#192f59] px-5 py-3 text-sm font-semibold text-white hover:bg-[#005eab] transition-colors"
               >
                 {locale === "de" ? "Zum Anfrageformular" : "Open enquiry form"}
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />

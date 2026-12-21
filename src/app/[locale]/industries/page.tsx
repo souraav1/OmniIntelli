@@ -52,36 +52,37 @@ export default async function IndustriesPage({
             ? "Jede Branchenseite zeigt typische Herausforderungen, passende Produkte und Leistungen, eine Fallstudie, Experten und den direkten Kontakt."
             : "Every sector page links sector challenges to tested products, services, a case study, relevant experts and ESDST School training."
         }
+        imageUrl="/images/products-workspace.jpg"
       />
 
-      <section className="bg-white py-16 border-b border-[#DCE5F2]">
+      <section className="bg-white py-16 border-b border-[#e6e6e6]">
         <div className="oi-container grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {cms.industries.map((ind, idx) => (
             <article
               key={ind.slug}
-              className="rounded-2xl border border-[#DCE5F2] bg-[#F4F7FC] p-6 flex flex-col justify-between hover:border-[#0B5FFF] transition-colors"
+              className="rounded border border-[#e6e6e6] bg-[#f3f3f3] p-6 flex flex-col justify-between hover:border-[#005eab] transition-colors"
             >
               <div>
                 <div className="flex items-center justify-between mb-3">
-                  <span className="font-mono text-xs font-bold text-[#0B5FFF]">
+                  <span className="font-mono text-xs font-bold text-[#005eab]">
                     0{idx + 1}
                   </span>
                   <Building2
-                    className="h-5 w-5 text-[#050914]"
+                    className="h-5 w-5 text-[#192f59]"
                     aria-hidden="true"
                   />
                 </div>
-                <h2 className="font-display text-xl font-bold text-[#050914]">
+                <h2 className="font-display text-xl font-bold text-[#192f59]">
                   {t(ind.title, locale)}
                 </h2>
-                <p className="mt-2 text-sm text-[#323B4D] leading-relaxed">
+                <p className="mt-2 text-sm text-[#3e3e3e] leading-relaxed">
                   {t(ind.shortNeeds, locale)}
                 </p>
               </div>
-              <div className="mt-6 pt-4 border-t border-[#DCE5F2]">
+              <div className="mt-6 pt-4 border-t border-[#e6e6e6]">
                 <Link
                   href={localePath(locale, `/industries/${ind.slug}`)}
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0745C4] hover:text-[#050914]"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#004b8a] hover:text-[#192f59]"
                 >
                   {locale === "de" ? "Branchenlösungen" : "Explore industry"}
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
