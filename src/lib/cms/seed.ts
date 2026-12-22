@@ -1393,20 +1393,6 @@ export const INITIAL_CMS_DATA: CmsDatabase = {
 
   coreTeam: [
     {
-      id: "core-1",
-      namePlaceholder: "Prof. Dr. Ankur Singh Bist",
-      role: {
-        en: "Senior AI Consultant & Researcher",
-        de: "Senior KI-Berater & Forscher",
-      },
-      focus: {
-        en: "Applied artificial intelligence, research strategy and trustworthy system evaluation.",
-        de: "Angewandte KI, Forschungsstrategie und vertrauenswürdige Systemevaluation.",
-      },
-      photoLabel: { en: "Core Team", de: "Kernteam" },
-      imageUrl: "/images/ankur-singh-bist.jpg",
-    },
-    {
       id: "core-2",
       namePlaceholder: "Dr. Kanika Gupta",
       role: {
@@ -1421,17 +1407,32 @@ export const INITIAL_CMS_DATA: CmsDatabase = {
       imageUrl: "/images/kanika-gupta.png",
     },
     {
+      id: "core-1",
+      namePlaceholder: "Prof. Dr. Ankur Singh Bist",
+      role: {
+        en: "Senior AI Consultant & Researcher",
+        de: "Senior KI-Berater & Forscher",
+      },
+      focus: {
+        en: "Applied artificial intelligence, research strategy and trustworthy system evaluation.",
+        de: "Angewandte KI, Forschungsstrategie und vertrauenswürdige Systemevaluation.",
+      },
+      photoLabel: { en: "Core Team", de: "Kernteam" },
+      imageUrl: "/images/ankur-singh-bist.jpg",
+    },
+    {
       id: "core-3",
       namePlaceholder: "Sourav Kumar",
       role: {
-        en: "Senior Full-Stack Software Engineer",
-        de: "Senior Full-Stack-Softwareentwickler",
+        en: "Full-Stack Software Engineer",
+        de: "Full-Stack-Softwareentwickler",
       },
       focus: {
         en: "End-to-end web platforms, admissions CRM architecture and automated workflow engineering.",
         de: "End-to-End-Webplattformen, Bewerbungs-CRM-Architektur und automatisierte Workflows.",
       },
       photoLabel: { en: "Core Team", de: "Kernteam" },
+      imageUrl: "/images/sourav-kumar.jpg",
     },
   ],
 
